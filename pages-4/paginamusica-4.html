@@ -38,6 +38,7 @@
       position: relative;
       overflow: hidden;
       text-decoration: none;
+      transition: transform 0.35s ease, filter 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease;
     }
     .cuadro-portada-4::after {
       content: "";
@@ -63,10 +64,89 @@
       font-size: 0.82rem;
       line-height: 1.2;
     }
+
+    /* Oscurecimiento general cuando el cuadro 74 está activo */
+    .velo-foco-74 {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.78);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      z-index: 20;
+    }
+    body.foco-74-activo .velo-foco-74 {
+      opacity: 1;
+    }
+    body.foco-74-activo .cuadro-portada-4:not([data-num="74"]),
+    body.foco-74-activo .acciones-inferior-4 {
+      filter: brightness(0.32) saturate(0.65);
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+
+    /* Protagonismo y trazo blanco brillante ("dibujo" del borde) en el cuadro 74 */
+    .cuadro-portada-4[data-num="74"] {
+      z-index: 5;
+    }
+    .cuadro-portada-4[data-num="74"]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      padding: 3px;
+      background: conic-gradient(
+        from 0deg,
+        #ffffff 0deg var(--angulo-dibujo, 0deg),
+        transparent var(--angulo-dibujo, 0deg) 360deg
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 4;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+      transition: opacity 0.25s ease;
+    }
+
+    @property --angulo-dibujo {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
+    @keyframes dibujarContornoBlanco {
+      0% {
+        --angulo-dibujo: 0deg;
+      }
+      100% {
+        --angulo-dibujo: 360deg;
+      }
+    }
+
+    body.foco-74-activo .cuadro-portada-4[data-num="74"],
+    .cuadro-portada-4[data-num="74"]:hover,
+    .cuadro-portada-4[data-num="74"]:focus-visible {
+      z-index: 30;
+      transform: scale(1.04);
+      box-shadow: 0 0 26px rgba(255, 255, 255, 0.42);
+    }
+    body.foco-74-activo .cuadro-portada-4[data-num="74"]::before,
+    .cuadro-portada-4[data-num="74"]:hover::before,
+    .cuadro-portada-4[data-num="74"]:focus-visible::before {
+      opacity: 1;
+      animation: dibujarContornoBlanco 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     .acciones-inferior-4 {
       display: flex;
       justify-content: center;
       margin-top: 28px;
+      position: relative;
+      z-index: 5;
     }
     .btn-volver-3 {
       display: inline-block;
@@ -86,10 +166,14 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
       }
+      body.foco-74-activo .cuadro-portada-4[data-num="74"] {
+        transform: scale(1.03);
+      }
     }
   </style>
 </head>
 <body>
+  <div class="velo-foco-74" aria-hidden="true"></div>
   <main class="contenedor-musica">
     <div class="grid-musica">
       <a href="pagina-64.html" class="cuadro-musica cuadro-portada-4" data-num="64" data-src="../audio-4/505 - Arctic Monkeys.mp3" style="background-image: url('../fondo-4/505 - portada.png');">
@@ -186,6 +270,39 @@
     document.addEventListener("DOMContentLoaded", () => {
       const hoverAudio = document.getElementById("reproductor-hover-4");
       const cuadros = document.querySelectorAll(".grid-musica .cuadro-musica[data-src]");
+      const cuadro74 = document.querySelector('.cuadro-portada-4[data-num="74"]');
+
+      const activarFoco74 = () => {
+        document.body.classList.add("foco-74-activo");
+      };
+      const desactivarFoco74 = () => {
+        document.body.classList.remove("foco-74-activo");
+      };
+
+      if (cuadro74) {
+        cuadro74.addEventListener("mouseenter", activarFoco74);
+        cuadro74.addEventListener("mouseleave", desactivarFoco74);
+        cuadro74.addEventListener("focus", activarFoco74);
+        cuadro74.addEventListener("blur", desactivarFoco74);
+
+        // En celular: un toque activa el efecto y el segundo toque abre pagina-74.html
+        cuadro74.addEventListener("click", (e) => {
+          const esTactil = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+          if (!esTactil) return;
+          if (!document.body.classList.contains("foco-74-activo")) {
+            e.preventDefault();
+            activarFoco74();
+          }
+        });
+
+        document.addEventListener("touchstart", (e) => {
+          if (!document.body.classList.contains("foco-74-activo")) return;
+          if (!cuadro74.contains(e.target)) {
+            desactivarFoco74();
+          }
+        }, { passive: true });
+      }
+
       if (!hoverAudio || !cuadros.length) return;
       let timer = null;
       cuadros.forEach((cuadro) => {
@@ -212,4 +329,3 @@
   </script>
 </body>
 </html>
-

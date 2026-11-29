@@ -237,4 +237,139 @@
         <span class="etiqueta">Luis Fonsi - No Me Doy Por Vencido</span>
       </a>
       <a href="pagina-72.html" class="cuadro-musica cuadro-portada-4" data-num="72" data-src="../audio-4/Mon Laferte - A Pesar De Ti y De Mi (Official Video).mp3" style="background-image: url('../fondo-4/a pesar de ti y de mi - portada.png');">
-        <span class="num
+        <span class="num">72</span>
+        <span class="etiqueta">A Pesar De Ti Y De Mí</span>
+      </a>
+      <a href="pagina-73.html" class="cuadro-musica cuadro-portada-4" data-num="73" data-src="../audio-4/Luis Miguel - Por Debajo de la Mesa (Video Oficial).mp3" style="background-image: url('../fondo-4/por debajo de la mesa - portada.png');">
+        <span class="num">73</span>
+        <span class="etiqueta">Por Debajo De La Mesa</span>
+      </a>
+      <a href="pagina-74.html" class="cuadro-musica cuadro-portada-4" data-num="74" data-src="../audio-4/Bruno Mars - All I Ask (Lyrics).mp3" style="background-image: url('../fondo-4/all i ask-portada.png');">
+        <span class="num">74</span>
+        <span class="etiqueta">All I Ask</span>
+      </a>
+      <a href="pagina-75.html" class="cuadro-musica cuadro-portada-4" data-num="75" data-src="../audio-4/Camila - Bésame (Audio).mp3" style="background-image: url('../fondo-4/besame - portada.png');">
+        <span class="num">75</span>
+        <span class="etiqueta">Bésame</span>
+      </a>
+      <a href="pagina-76.html" class="cuadro-musica cuadro-portada-4" data-num="76" data-src="../audio-4/Tania Matus - La Vida No Quiso #bolero.mp3" style="background-image: url('../fondo-4/la vida no quiso - portada.png');">
+        <span class="num">76</span>
+        <span class="etiqueta">La Vida No Quiso</span>
+      </a>
+      <a href="pagina-77.html" class="cuadro-musica cuadro-portada-4" data-num="77" data-src="../audio-4/Luis Miguel - Cómo Yo Te Amé (Letra) ♡.mp3" style="background-image: url('../fondo-4/como yo te ame - portada.png');">
+        <span class="num">77</span>
+        <span class="etiqueta">Luis Miguel - Cómo Yo Te Amé</span>
+      </a>
+      <a href="pagina-78.html" class="cuadro-musica cuadro-portada-4" data-num="78" data-src="../audio-4/Miles Peña - Un Sueño Prohibido Salsa Romantica con Letra.mp3" style="background-image: url('../fondo-4/un sueño prohibido - portada.png');">
+        <span class="num">78</span>
+        <span class="etiqueta">Miles Peña - Un Sueño Prohibido Salsa Romantica con Letra</span>
+      </a>
+      <a href="pagina-79.html" class="cuadro-musica cuadro-portada-4" data-num="79" data-src="../audio-4/Mon Laferte - Ocupa Mi Piel (Official Lyric Video).mp3" style="background-image: url('../fondo-2/Mon Laferte - Otra Noche de Llorar-portada.png');">
+        <span class="num">79</span>
+        <span class="etiqueta">Mon Laferte - Ocupa Mi Piel</span>
+      </a>
+      <a href="pagina-80.html" class="cuadro-musica cuadro-portada-4" data-num="80" data-src="../audio-4/Mon Laferte, Natalia Lafourcade, Silvana Estrada - My One And Only Love (Official Lyric Video).mp3" style="background-image: url('../fondo-2/Mon Laferte - Otra Noche de Llorar-portada.png');">
+        <span class="num">80</span>
+        <span class="etiqueta">Mon Laferte, Natalia Lafourcade, Silvana Estrada - My One And Only Love</span>
+      </a>
+      <a href="pagina-81.html" class="cuadro-musica cuadro-portada-4" data-num="81" data-src="../audio-4/Odisseo - Lo Que Tienes Con Él (Video Oficial).mp3" style="background-image: url('../fondo-4/lo que tienes con el - portada.png');">
+        <span class="num">81</span>
+        <span class="etiqueta">Odisseo - Lo Que Tienes Con Él</span>
+      </a>
+      <a href="pagina-82.html" class="cuadro-musica cuadro-portada-4" data-num="82" data-src="../audio-4/Sabor a Mí.mp3" style="background-image: url('../fondo-4/sabor a mi - portada.png');">
+        <span class="num">82</span>
+        <span class="etiqueta">Sabor a Mí</span>
+      </a>
+      <a href="pagina-83.html" class="cuadro-musica cuadro-portada-4" data-num="83" data-src="../audio-4/Tito Nieves - Fabricando Fantasías (Version salsa).mp3" style="background-image: url('../fondo-4/fabricando fantasias - portada.png');">
+        <span class="num">83</span>
+        <span class="etiqueta">Tito Nieves - Fabricando Fantasías</span>
+      </a>
+      <a href="pagina-84.html" class="cuadro-musica cuadro-portada-4" data-num="84" data-src="../audio-4/Trinidad Cardona - Love Me Back (Official Video).mp3" style="background-image: url('../fondo-4/love me back portada.png');">
+        <span class="num">84</span>
+        <span class="etiqueta">Trinidad Cardona - Love Me Back</span>
+      </a>
+    </div>
+    <div class="acciones-inferior-4">
+      <a href="../pages-3/paginamusica-3.html" class="btn-volver-3">Volver a música 3</a>
+    </div>
+  </main>
+  <audio id="reproductor-hover-4" preload="none"></audio>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const hoverAudio = document.getElementById("reproductor-hover-4");
+      const cuadros = document.querySelectorAll(".grid-musica .cuadro-musica[data-src]");
+      const cuadro74 = document.querySelector('.cuadro-portada-4[data-num="74"]');
+      const estrella74 = document.getElementById("estrellaGigante74");
+
+      const posicionarEstrella74 = () => {
+        if (!cuadro74 || !estrella74) return;
+        const rect = cuadro74.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        estrella74.style.setProperty("--estrella-x", `${cx}px`);
+        estrella74.style.setProperty("--estrella-y", `${cy}px`);
+      };
+
+      const activarFoco74 = () => {
+        posicionarEstrella74();
+        document.body.classList.add("foco-74-activo");
+      };
+      const desactivarFoco74 = () => {
+        document.body.classList.remove("foco-74-activo");
+      };
+
+      if (cuadro74) {
+        cuadro74.addEventListener("mouseenter", activarFoco74);
+        cuadro74.addEventListener("mouseleave", desactivarFoco74);
+        cuadro74.addEventListener("focus", activarFoco74);
+        cuadro74.addEventListener("blur", desactivarFoco74);
+        window.addEventListener("resize", () => {
+          if (document.body.classList.contains("foco-74-activo")) {
+            posicionarEstrella74();
+          }
+        });
+
+        // En celular: primer toque activa la estrella y el foco; segundo toque abre pagina-74.html
+        cuadro74.addEventListener("click", (e) => {
+          const esTactil = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+          if (!esTactil) return;
+          if (!document.body.classList.contains("foco-74-activo")) {
+            e.preventDefault();
+            activarFoco74();
+          }
+        });
+
+        document.addEventListener("touchstart", (e) => {
+          if (!document.body.classList.contains("foco-74-activo")) return;
+          if (!cuadro74.contains(e.target)) {
+            desactivarFoco74();
+          }
+        }, { passive: true });
+      }
+
+      if (!hoverAudio || !cuadros.length) return;
+      let timer = null;
+      cuadros.forEach((cuadro) => {
+        cuadro.addEventListener("mouseenter", () => {
+          const rawSrc = cuadro.getAttribute("data-src");
+          if (!rawSrc) return;
+          clearTimeout(timer);
+          timer = setTimeout(() => {
+            const targetSrc = encodeURI(rawSrc);
+            if (hoverAudio.getAttribute("src") !== targetSrc) {
+              hoverAudio.src = targetSrc;
+              hoverAudio.load();
+            }
+            hoverAudio.currentTime = 0;
+            hoverAudio.play().catch(() => {});
+          }, 80);
+        });
+        cuadro.addEventListener("mouseleave", () => {
+          clearTimeout(timer);
+          hoverAudio.pause();
+        });
+      });
+    });
+  </script>
+</body>
+</html>

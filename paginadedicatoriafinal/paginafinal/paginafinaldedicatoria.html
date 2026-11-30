@@ -17,21 +17,95 @@
       font-family: inherit;
       overflow-x: hidden;
     }
+
+    /* Capa ambiental de chispas sutiles y estrellas fugaces */
+    .cielo-ambiente {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 25%, rgba(72, 168, 255, 0.06) 0%, transparent 45%),
+                  radial-gradient(circle at 80% 70%, rgba(255, 132, 48, 0.07) 0%, transparent 48%),
+                  #050608;
+    }
+    .chispa-sutil {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(255, 210, 145, 0.55);
+      box-shadow: 0 0 8px rgba(255, 175, 85, 0.45);
+      opacity: 0;
+      animation: flotarChispa linear infinite;
+    }
+    .chispa-sutil.fria {
+      background: rgba(155, 215, 255, 0.5);
+      box-shadow: 0 0 8px rgba(120, 195, 255, 0.4);
+    }
+    @keyframes flotarChispa {
+      0% {
+        transform: translateY(18px) scale(0.6);
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.65;
+      }
+      75% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-55px) scale(1.05);
+        opacity: 0;
+      }
+    }
+    .estrella-fugaz {
+      position: absolute;
+      width: 110px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.92), rgba(165, 215, 255, 0.35), transparent);
+      box-shadow: 0 0 10px rgba(200, 230, 255, 0.55);
+      opacity: 0;
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+    .estrella-fugaz.activa {
+      animation: cruzarEstrella 1.15s ease-out forwards;
+    }
+    @keyframes cruzarEstrella {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(-28deg) scaleX(0.4);
+      }
+      18% {
+        opacity: 0.95;
+        transform: translate3d(35px, 18px, 0) rotate(-28deg) scaleX(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(240px, 125px, 0) rotate(-28deg) scaleX(0.6);
+      }
+    }
+
     .escena-final {
+      position: relative;
+      z-index: 2;
       min-height: 100vh;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px 40px;
-      background: #050608;
+      padding: 28px 16px 44px;
+      background: transparent;
       opacity: 1;
       transition: opacity 0.65s ease;
     }
     .escena-final.desvaneciendo {
       opacity: 0;
     }
+
     .texto-intro {
       font-size: clamp(1.6rem, 4.5vw, 3rem);
       font-weight: 600;
@@ -58,13 +132,14 @@
     .texto-intro.oculto {
       display: none;
     }
+
     .contenedor-misterio {
       width: 100%;
-      max-width: 780px;
+      max-width: 960px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
+      gap: 24px;
       opacity: 0;
       transform: scale(0.96);
       transition: opacity 0.7s ease, transform 0.7s ease;
@@ -73,14 +148,76 @@
       opacity: 1;
       transform: scale(1);
     }
+
+    /* Escenario dual: Luna izquierda | Recuadro con imagen y borde lunar/solar | Sol con chispas derecha */
+    .composicion-dual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 3.2vw, 36px);
+      width: 100%;
+    }
+
+    .adorno-luna {
+      width: clamp(54px, 11vw, 108px);
+      height: clamp(54px, 11vw, 108px);
+      flex-shrink: 0;
+      border-radius: 50%;
+      box-shadow: -18px 4px 0 3px rgba(125, 206, 255, 0.85),
+                  -22px 4px 22px rgba(95, 190, 255, 0.35);
+      transform: translateX(18px) rotate(-14deg);
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    .adorno-sol {
+      position: relative;
+      width: clamp(54px, 11vw, 108px);
+      height: clamp(54px, 11vw, 108px);
+      flex-shrink: 0;
+      border-radius: 22px;
+      background: radial-gradient(circle at 35% 35%, rgba(255, 224, 125, 0.25), rgba(255, 125, 45, 0.08));
+      border: 2.5px solid rgba(255, 184, 64, 0.88);
+      box-shadow: 0 0 24px rgba(255, 145, 45, 0.35), inset 0 0 16px rgba(255, 195, 80, 0.16);
+      pointer-events: none;
+    }
+    .adorno-sol::before,
+    .adorno-sol::after {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 28px;
+      border: 1.5px dashed rgba(255, 175, 58, 0.55);
+      animation: pulsoSol 3.4s ease-in-out infinite;
+    }
+    .adorno-sol::after {
+      inset: -24px;
+      border-radius: 34px;
+      border-style: dotted;
+      border-color: rgba(255, 135, 45, 0.35);
+      animation-delay: 1.2s;
+    }
+    @keyframes pulsoSol {
+      0%, 100% { transform: scale(0.97); opacity: 0.45; }
+      50% { transform: scale(1.04); opacity: 0.85; }
+    }
+
     .cuadro-interrogacion {
-      width: min(86vw, 520px);
-      height: min(68vh, 520px);
-      min-height: 260px;
+      width: min(74vw, 450px);
+      aspect-ratio: 1 / 1;
       border-radius: 24px;
-      background: radial-gradient(circle at 50% 35%, #161922 0%, #090b10 85%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(255, 255, 255, 0.03);
+      background-color: #090b10;
+      background-image:
+        linear-gradient(115deg, rgba(56, 189, 248, 0.18) 0%, rgba(10, 13, 20, 0.72) 48%, rgba(10, 13, 20, 0.72) 52%, rgba(251, 113, 133, 0.16) 76%, rgba(251, 146, 60, 0.22) 100%),
+        url("../fondos/luciana%20fondo.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border: 2px solid transparent;
+      background-origin: border-box;
+      box-shadow: -10px 0 28px rgba(56, 189, 248, 0.24),
+                  10px 0 28px rgba(251, 146, 60, 0.26),
+                  0 24px 70px rgba(0, 0, 0, 0.9);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -88,29 +225,66 @@
       text-decoration: none;
       color: #ffffff;
       cursor: pointer;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
       position: relative;
+      overflow: hidden;
       user-select: none;
     }
-    .cuadro-interrogacion:hover {
-      transform: translateY(-4px) scale(1.01);
-      border-color: rgba(255, 255, 255, 0.36);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.95), 0 0 28px rgba(255, 255, 255, 0.08);
+
+    /* Borde dividido izquierda fría / derecha cálida */
+    .cuadro-interrogacion::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      padding: 2.5px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.9) 0%, rgba(125, 211, 252, 0.55) 48%, rgba(251, 113, 133, 0.85) 52%, rgba(251, 146, 60, 0.95) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 2;
     }
+
+    /* Velo oscuro suave para que la imagen y el "?" se lean con claridad */
+    .cuadro-interrogacion::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(5, 7, 12, 0.42) 0%, rgba(5, 7, 12, 0.72) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .cuadro-interrogacion:hover {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: -14px 0 34px rgba(56, 189, 248, 0.36),
+                  14px 0 34px rgba(251, 146, 60, 0.38),
+                  0 28px 80px rgba(0, 0, 0, 0.95);
+    }
+
+    .signo-interrogacion,
+    .sub-pista {
+      position: relative;
+      z-index: 3;
+    }
+
     .signo-interrogacion {
-      font-size: clamp(5rem, 18vw, 10rem);
+      font-size: clamp(4.6rem, 16vw, 8.8rem);
       font-weight: 700;
       line-height: 1;
-      color: rgba(255, 255, 255, 0.9);
-      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.85);
+      color: #ffffff;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.92);
     }
     .sub-pista {
-      margin-top: 12px;
-      font-size: 0.9rem;
+      margin-top: 10px;
+      font-size: 0.92rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.45);
+      color: rgba(255, 255, 255, 0.82);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
+
     .btn-siguiente {
       padding: 12px 30px;
       border-radius: 12px;
@@ -137,24 +311,89 @@
     .btn-siguiente.oculto-final {
       display: none;
     }
+
+    @media (max-width: 680px) {
+      .composicion-dual {
+        gap: 10px;
+      }
+      .adorno-luna,
+      .adorno-sol {
+        width: 42px;
+        height: 42px;
+      }
+      .adorno-luna {
+        box-shadow: -10px 2px 0 2px rgba(125, 206, 255, 0.85),
+                    -12px 2px 14px rgba(95, 190, 255, 0.35);
+        transform: translateX(10px) rotate(-14deg);
+      }
+      .adorno-sol::before { inset: -8px; }
+      .adorno-sol::after { inset: -14px; }
+      .cuadro-interrogacion {
+        width: min(64vw, 310px);
+      }
+    }
   </style>
 </head>
 <body>
-  <div id="texto-1" class="texto-intro">Crees que se queda ahi ?</div>
-  <div id="texto-2" class="texto-intro">pues no.....</div>
+  <div id="cielo-ambiente" class="cielo-ambiente" aria-hidden="true"></div>
+  <div id="texto-1" class="texto-intro">Hola, primero que nada</div>
+  <div id="texto-2" class="texto-intro">Top cinco canciones</div>
 
   <main id="escena" class="escena-final">
     <div id="misterio" class="contenedor-misterio">
-      <a id="enlace-puesto" href="top-cinco.html" class="cuadro-interrogacion" aria-label="Abrir canción misteriosa">
-        <span class="signo-interrogacion">?</span>
-        <span id="indicador-puesto" class="sub-pista">Top 5</span>
-      </a>
+      <div class="composicion-dual">
+        <div class="adorno-luna" aria-hidden="true"></div>
+        <a id="enlace-puesto" href="top-cinco.html" class="cuadro-interrogacion" aria-label="Abrir canción misteriosa">
+          <span class="signo-interrogacion">?</span>
+          <span id="indicador-puesto" class="sub-pista">Top 5</span>
+        </a>
+        <div class="adorno-sol" aria-hidden="true"></div>
+      </div>
       <button id="btn-siguiente" type="button" class="btn-siguiente">Siguiente</button>
     </div>
   </main>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      // Chispas discretas en el fondo (sin saturar)
+      const cielo = document.getElementById("cielo-ambiente");
+      if (cielo) {
+        const totalChispas = 18;
+        for (let i = 0; i < totalChispas; i++) {
+          const spark = document.createElement("span");
+          spark.className = "chispa-sutil" + (i % 2 === 0 ? " fria" : "");
+          spark.style.left = `${(Math.random() * 94) + 3}%`;
+          spark.style.top = `${(Math.random() * 88) + 6}%`;
+          spark.style.animationDuration = `${(Math.random() * 4.5 + 4.5).toFixed(1)}s`;
+          spark.style.animationDelay = `${(Math.random() * 5).toFixed(1)}s`;
+          cielo.appendChild(spark);
+        }
+
+        // Estrellas fugaces ocasionales
+        function lanzarEstrellaFugaz() {
+          const star = document.createElement("span");
+          star.className = "estrella-fugaz";
+          star.style.left = `${(Math.random() * 55) + 5}%`;
+          star.style.top = `${(Math.random() * 42) + 4}%`;
+          cielo.appendChild(star);
+
+          requestAnimationFrame(() => {
+            star.classList.add("activa");
+          });
+
+          setTimeout(() => {
+            star.remove();
+          }, 1300);
+        }
+
+        setTimeout(lanzarEstrellaFugaz, 1600);
+        setInterval(() => {
+          if (Math.random() < 0.72) {
+            lanzarEstrellaFugaz();
+          }
+        }, 3800);
+      }
+
       const etapas = [
         { href: "top-cinco.html",  etiqueta: "Top 5" },
         { href: "top-cuatro.html", etiqueta: "Top 4" },
@@ -203,11 +442,9 @@
         });
       }
 
-      // Si regresa desde una página Top X (?puesto=...), va directo al cuadro de ese puesto
       if (params.has("puesto")) {
         mostrarCuadroDirecto();
       } else {
-        // Secuencia inicial: oscuro -> "Hola, primero que nada" -> desaparece -> "Top cinco canciones" -> desaparece -> cuadro "?"
         setTimeout(() => texto1.classList.add("visible"), 400);
         setTimeout(() => texto1.classList.remove("visible"), 2200);
         setTimeout(() => {

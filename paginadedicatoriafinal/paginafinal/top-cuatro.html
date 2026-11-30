@@ -3,133 +3,154 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Top 4 — Top Cuatro — Canción</title>
+  <title>Top 4 — V &amp; Peakboy - Snow Flower</title>
   <link rel="stylesheet" href="../../styles-css/global.css" />
   <link rel="stylesheet" href="../../styles-css/musica.css" />
-  <style id="estilo-top-adaptable">
-    * { box-sizing: border-box; }
-    body.top-fondo-luciana {
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
       margin: 0;
       min-height: 100vh;
-      background-color: #050608;
-      background-image: url("../fondos/luciana%20fondo.png");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
+      background: #050608;
       color: #ffffff;
+      font-family: inherit;
+    }
+    .escena-snow-flower {
       position: relative;
-      overflow-x: hidden;
-    }
-    body.top-fondo-luciana::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(5, 7, 12, 0.84) 0%, rgba(10, 13, 22, 0.74) 55%, rgba(5, 7, 12, 0.88) 100%);
-      z-index: 0;
-      pointer-events: none;
-    }
-    .detalle-cancion.top-tarjeta-adaptable {
-      position: relative;
-      z-index: 1;
       width: 100%;
-      max-width: 960px;
-      min-height: 100vh;
-      margin: 0 auto;
-      padding: 28px 18px 44px;
-      display: grid;
-      grid-template-columns: minmax(260px, 380px) minmax(280px, 1fr);
-      gap: 28px;
-      align-items: center;
-    }
-    .recuadro-imagen-cancion.top-recuadro-adaptable {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 18px;
+      max-width: 1080px;
+      margin: 24px auto;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
-      background: rgba(12, 15, 24, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-    .recuadro-imagen-cancion.top-recuadro-adaptable img {
+    .foto-snow-flower {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
-      display: block !important;
-      opacity: 1 !important;
-      visibility: visible !important;
+      display: block;
+      filter: brightness(0.76) contrast(1.08) saturate(1.12);
     }
-    .panel-reproductor-cancion.top-panel-adaptable {
-      background: rgba(12, 15, 24, 0.82);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.72);
+    .capa-oscura-suave {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(5, 8, 15, 0.34) 0%,
+        rgba(5, 8, 15, 0.08) 55%,
+        rgba(5, 8, 15, 0.22) 100%
+      );
+      pointer-events: none;
+    }
+    .verso-flotante-limpio {
+      position: absolute;
+      top: 14%;
+      left: 7%;
+      max-width: 42%;
+      margin: 0;
+      padding: 0;
+      background: none;
+      border: none;
+      box-shadow: none;
+      color: #ffffff;
+      font-size: clamp(1rem, 2.1vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.3;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+    }
+    .controles-inferiores {
+      max-width: 1080px;
+      margin: 14px auto 32px;
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 14px;
     }
-    .etiqueta-top-badge {
-      display: inline-block;
-      width: fit-content;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-    }
-    #titulo-cancion {
-      margin: 0;
-      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
-      line-height: 1.2;
-      color: #ffffff;
-    }
-    #reproductor-detalle {
-      width: 100%;
-      border-radius: 10px;
-    }
-    @media (max-width: 780px) {
-      body.top-fondo-luciana {
-        background-attachment: scroll;
-      }
-      .detalle-cancion.top-tarjeta-adaptable {
-        grid-template-columns: 1fr;
-        padding: 20px 14px 36px;
-        gap: 18px;
-        align-content: center;
-      }
-      .recuadro-imagen-cancion.top-recuadro-adaptable {
-        max-width: min(86vw, 340px);
-        margin: 0 auto;
-      }
-      .panel-reproductor-cancion.top-panel-adaptable {
-        padding: 18px 16px;
-      }
+    .controles-inferiores audio {
+      flex: 1 1 320px;
     }
   </style>
 </head>
-<body class="top-fondo-luciana">
-  <main class="detalle-cancion top-tarjeta-adaptable">
-    <div class="recuadro-imagen-cancion top-recuadro-adaptable">
-      <img id="imagen-cancion" src="../fondos/luciana%20fondo.png" alt="Fondo de Top 4" />
-    </div>
-
-    <div class="panel-reproductor-cancion top-panel-adaptable">
-      <span class="etiqueta-top-badge">Top 4</span>
-      <h1 id="titulo-cancion">Top Cuatro — Canción</h1>
-      <audio id="reproductor-detalle" controls preload="metadata"></audio>
-      <a href="paginafinaldedicatoria.html?puesto=1" class="boton">Volver al misterio</a>
-    </div>
+<body>
+  <main class="escena-snow-flower">
+    <img
+      class="foto-snow-flower"
+      src="../fondos/snow%20flower.png"
+      alt="Snow Flower (feat. Peakboy) by V"
+    />
+    <div class="capa-oscura-suave"></div>
+    <p id="verso-actual" class="verso-flotante-limpio" aria-live="polite"></p>
   </main>
 
+  <div class="controles-inferiores">
+    <audio
+      id="reproductor-snow"
+      controls
+      preload="metadata"
+      src="../audios/Snow%20Flower%20(feat.%20Peakboy)%20by%20V.mp3"
+    ></audio>
+    <a href="paginafinaldedicatoria.html" class="boton">Volver</a>
+  </div>
+
   <script src="../../musica.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cues = [
+        { tiempo: 14.82,  fin: 21.20,  texto: "Hey, snow, it's coming today" },
+        { tiempo: 24.87,  fin: 29.79,  texto: "뭘 준비하면 돼? 널 반길 준빈, okay (okay)" },
+        { tiempo: 29.79,  fin: 35.80,  texto: "" },
+        { tiempo: 35.80,  fin: 44.11,  texto: "" },
+        { tiempo: 44.11,  fin: 51.32,  texto: "" },
+        { tiempo: 51.32,  fin: 59.32,  texto: "" },
+        { tiempo: 59.32,  fin: 66.60,  texto: "" },
+        { tiempo: 66.60,  fin: 73.89,  texto: "" },
+        { tiempo: 73.89,  fin: 80.46,  texto: "" },
+        { tiempo: 80.46,  fin: 88.66,  texto: "" },
+        { tiempo: 88.66,  fin: 95.04,  texto: "" },
+        { tiempo: 95.04,  fin: 104.02, texto: "" },
+        { tiempo: 104.02, fin: 106.77, texto: "" },
+        { tiempo: 106.77, fin: 111.01, texto: "" },
+        { tiempo: 111.01, fin: 114.72, texto: "" },
+        { tiempo: 114.72, fin: 118.54, texto: "" },
+        { tiempo: 118.54, fin: 122.24, texto: "" },
+        { tiempo: 122.24, fin: 125.81, texto: "" },
+        { tiempo: 125.81, fin: 129.45, texto: "" },
+        { tiempo: 129.45, fin: 133.48, texto: "" },
+        { tiempo: 133.48, fin: 136.53, texto: "" },
+        { tiempo: 136.53, fin: 140.16, texto: "" },
+        { tiempo: 140.16, fin: 143.95, texto: "" },
+        { tiempo: 143.95, fin: 146.29, texto: "" },
+        { tiempo: 146.29, fin: 151.72, texto: "" },
+        { tiempo: 151.72, fin: 155.06, texto: "" },
+        { tiempo: 155.06, fin: 159.07, texto: "" },
+        { tiempo: 159.07, fin: 162.55, texto: "" },
+        { tiempo: 162.55, fin: 166.26, texto: "" },
+        { tiempo: 166.26, fin: 172.81, texto: "" },
+        { tiempo: 172.81, fin: 180.97, texto: "" },
+        { tiempo: 180.97, fin: 187.43, texto: "" },
+        { tiempo: 187.43, fin: 194.88, texto: "" },
+        { tiempo: 194.88, fin: 199.00, texto: "<3" }
+      ];
+
+      const audio = document.getElementById("reproductor-snow");
+      const versoEl = document.getElementById("verso-actual");
+      if (!audio || !versoEl) return;
+
+      function actualizarVerso() {
+        const t = audio.currentTime || 0;
+        const actual = cues.find((c) => t >= c.tiempo && t < c.fin);
+        versoEl.textContent = actual ? actual.texto : "";
+      }
+
+      audio.addEventListener("timeupdate", actualizarVerso);
+      audio.addEventListener("seeked", actualizarVerso);
+      audio.addEventListener("pause", () => {
+        if (!audio.ended) actualizarVerso();
+      });
+      audio.addEventListener("ended", () => {
+        versoEl.textContent = "";
+      });
+    });
+  </script>
 </body>
 </html>

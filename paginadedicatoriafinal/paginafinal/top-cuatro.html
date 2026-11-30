@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -120,12 +121,20 @@
       transform: translateY(-1px);
     }
 
-    /* OCULTAR CONTROLES CUANDO SUENA LA CANCIÓN */
+    /* OCULTAR CONTROLES */
     .oculto-musica {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       transform: translateY(12px);
+    }
+
+    /* MOSTRAR CONTROLES AL TOCAR */
+    .controles-mostrados {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      transform: translateY(0) !important;
     }
 
     /* CELULAR */
@@ -209,7 +218,7 @@
 
         copos = [];
 
-        // Más cantidad de nieve
+        // Cantidad de nieve
         const cantidad = Math.floor(
           canvas.width * canvas.height / 4500
         );
@@ -218,19 +227,20 @@
 
           let x;
 
-          // 85% de nieve por los lados
-          // 15% de nieve por el centro
-          if (Math.random() < 0.85) {
+          // Más nieve por los lados
+          // Menos nieve en el centro
+          if (Math.random() < 0.88) {
 
             x = Math.random() < 0.5
-              ? Math.random() * canvas.width * 0.35
-              : canvas.width * 0.65 +
-                Math.random() * canvas.width * 0.35;
+              ? Math.random() * canvas.width * 0.38
+              : canvas.width * 0.62 +
+                Math.random() * canvas.width * 0.38;
 
           } else {
 
-            x = canvas.width * 0.35 +
-                Math.random() * canvas.width * 0.30;
+            // Pocos copos por el centro
+            x = canvas.width * 0.38 +
+                Math.random() * canvas.width * 0.24;
 
           }
 
@@ -238,7 +248,7 @@
             x: x,
             y: Math.random() * canvas.height,
 
-            // Copos un poco más grandes
+            // Tamaño de los copos
             radio: Math.random() * 2.8 + 1,
 
             // Velocidad de caída
@@ -247,7 +257,7 @@
             // Movimiento lateral
             movimiento: Math.random() * 0.8 - 0.4,
 
-            // Más visibles y blancos
+            // Opacidad
             opacidad: Math.random() * 0.6 + 0.4
           });
         }
@@ -313,8 +323,8 @@
         { tiempo: 44.11, fin: 51.32, texto: "En esta fría estación, el hecho de que estés aquí es un evento especial" },
         { tiempo: 51.32, fin: 59.32, texto: "Mis colores azul y gris se van a derretir con tu calor (o-o-oh)" },
         { tiempo: 59.32, fin: 66.60, texto: "Navidad sin ti simplemente no sería Navidad" },
-        { tiempo: 66.60, fin: 70.89, texto: "Muérdagos brillantes arriba de nosotros, solo somos tú y yo (Te amo)" },
-        { tiempo: 71.60, fin: 73.89, texto: "Te amo<3<3<3<3" },
+        { tiempo: 66.60, fin: 70.89, texto: "Muérdagos brillantes arriba de nosotros, solo somos tú y yo " },
+        { tiempo: 71.60, fin: 73.89, texto: "(Te amo<3<3<3<3)" },
         { tiempo: 73.89, fin: 80.46, texto: "El mundo entero está lleno de flores blancas" },
         { tiempo: 80.46, fin: 88.66, texto: "Haciendo nuestro tiempo aún más especial (eh, eh)" },
         { tiempo: 88.66, fin: 95.04, texto: "En estos tiempos estáticos" },
@@ -351,8 +361,42 @@
       const audio = document.getElementById("reproductor-snow");
       const versoEl = document.getElementById("verso-actual");
       const botonVolver = document.querySelector(".boton-volver-interno");
+      const escena = document.querySelector(".escena-snow-flower");
 
-      if (!audio || !versoEl || !botonVolver) return;
+      if (!audio || !versoEl || !botonVolver || !escena) return;
+
+
+      // ==========================================
+      // MOSTRAR Y OCULTAR CONTROLES
+      // ==========================================
+
+      let temporizadorControles;
+
+      function ocultarControles() {
+        audio.classList.remove("controles-mostrados");
+        botonVolver.classList.remove("controles-mostrados");
+
+        audio.classList.add("oculto-musica");
+        botonVolver.classList.add("oculto-musica");
+      }
+
+      function mostrarControles() {
+        audio.classList.remove("oculto-musica");
+        botonVolver.classList.remove("oculto-musica");
+
+        audio.classList.add("controles-mostrados");
+        botonVolver.classList.add("controles-mostrados");
+
+        // CORREGIDO: comillas y cierre de paréntesis
+        clearTimeout(temporizadorControles);
+
+        // Si la canción está sonando, ocultar después de 4 segundos
+        if (!audio.paused) {
+          temporizadorControles = setTimeout(() => {
+            ocultarControles();
+          }, 4000);
+        }
+      }
 
 
       // ==========================================
@@ -360,8 +404,8 @@
       // ==========================================
 
       audio.addEventListener("play", () => {
-        audio.classList.add("oculto-musica");
-        botonVolver.classList.add("oculto-musica");
+        clearTimeout(temporizadorControles);
+        ocultarControles();
       });
 
 
@@ -371,8 +415,14 @@
 
       audio.addEventListener("pause", () => {
         if (!audio.ended) {
+          clearTimeout(temporizadorControles);
+
           audio.classList.remove("oculto-musica");
           botonVolver.classList.remove("oculto-musica");
+
+          audio.classList.remove("controles-mostrados");
+          botonVolver.classList.remove("controles-mostrados");
+
           actualizarVerso();
         }
       });
@@ -383,9 +433,29 @@
       // ==========================================
 
       audio.addEventListener("ended", () => {
+        clearTimeout(temporizadorControles);
+
         audio.classList.remove("oculto-musica");
         botonVolver.classList.remove("oculto-musica");
+
+        audio.classList.remove("controles-mostrados");
+        botonVolver.classList.remove("controles-mostrados");
+
         versoEl.textContent = "";
+      });
+
+
+      // ==========================================
+      // TOCAR LA PANTALLA PARA MOSTRAR CONTROLES
+      // ==========================================
+
+      escena.addEventListener("click", () => {
+
+        // Solo mostrar si la canción está reproduciéndose
+        if (!audio.paused) {
+          mostrarControles();
+        }
+
       });
 
 

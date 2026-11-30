@@ -95,44 +95,44 @@
   <script src="../../musica.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const cues = [
-        { tiempo: 14.82,  fin: 21.20,  texto: "Hey, snow, it's coming today" },
-        { tiempo: 24.87,  fin: 29.79,  texto: "뭘 준비하면 돼? 널 반길 준빈, okay (okay)" },
-        { tiempo: 29.79,  fin: 35.80,  texto: "" },
-        { tiempo: 35.80,  fin: 44.11,  texto: "" },
-        { tiempo: 44.11,  fin: 51.32,  texto: "" },
-        { tiempo: 51.32,  fin: 59.32,  texto: "" },
-        { tiempo: 59.32,  fin: 66.60,  texto: "" },
-        { tiempo: 66.60,  fin: 73.89,  texto: "" },
-        { tiempo: 73.89,  fin: 80.46,  texto: "" },
-        { tiempo: 80.46,  fin: 88.66,  texto: "" },
-        { tiempo: 88.66,  fin: 95.04,  texto: "" },
-        { tiempo: 95.04,  fin: 104.02, texto: "" },
-        { tiempo: 104.02, fin: 106.77, texto: "" },
-        { tiempo: 106.77, fin: 111.01, texto: "" },
-        { tiempo: 111.01, fin: 114.72, texto: "" },
-        { tiempo: 114.72, fin: 118.54, texto: "" },
-        { tiempo: 118.54, fin: 122.24, texto: "" },
-        { tiempo: 122.24, fin: 125.81, texto: "" },
-        { tiempo: 125.81, fin: 129.45, texto: "" },
-        { tiempo: 129.45, fin: 133.48, texto: "" },
-        { tiempo: 133.48, fin: 136.53, texto: "" },
-        { tiempo: 136.53, fin: 140.16, texto: "" },
-        { tiempo: 140.16, fin: 143.95, texto: "" },
-        { tiempo: 143.95, fin: 146.29, texto: "" },
-        { tiempo: 146.29, fin: 151.72, texto: "" },
-        { tiempo: 151.72, fin: 155.06, texto: "" },
-        { tiempo: 155.06, fin: 159.07, texto: "" },
-        { tiempo: 159.07, fin: 162.55, texto: "" },
-        { tiempo: 162.55, fin: 166.26, texto: "" },
-        { tiempo: 166.26, fin: 172.81, texto: "" },
-        { tiempo: 172.81, fin: 180.97, texto: "" },
-        { tiempo: 180.97, fin: 187.43, texto: "" },
-        { tiempo: 187.43, fin: 194.88, texto: "" },
-        { tiempo: 194.88, fin: 199.00, texto: "<3" }
-      ];
-
-      const audio = document.getElementById("reproductor-snow");
+const cues = [
+  { tiempo: 14.82,  texto: "Oye, nieve, vienes hoy" },
+  { tiempo: 21.20,  texto: "" },
+  { tiempo: 24.87,  texto: "¿Cómo debo prepararme? Estoy listo para darte la bienvenida, sí (sí)" },
+  { tiempo: 29.79,  texto: "Gris, cayendo en la pantalla vacía" },
+  { tiempo: 35.80,  texto: "Puedes cubrirla, te daré el mundo (te lo daré a ti)" },
+  { tiempo: 44.11,  texto: "En esta fría estación, el hecho de que estés aquí es un evento especial" },
+  { tiempo: 51.32,  texto: "Mis colores azul y gris se van a derritir con tu calor (o-o-oh)" },
+  { tiempo: 59.32,  texto: "Navidad sin ti simplemente no sería Navidad" },
+  { tiempo: 66.60,  texto: "Muérdagos brillantes arriba de nosotros, solo somos tú y yo (Te amo)" },
+  { tiempo: 73.89,  texto: "El mundo entero está lleno de flores blancas" },
+  { tiempo: 80.46,  texto: "Haciendo nuestro tiempo aún más especial (eh, eh)" },
+  { tiempo: 88.66,  texto: "En estos tiempos estáticos" },
+  { tiempo: 95.04,  texto: "Deseo que se caigan flores en tu triste sonrisa (eh, eh)" },
+  { tiempo: 104.02, texto: "(Ladies and gentlemen, Peakboy)" },
+  { tiempo: 106.77, texto: "Sí, cuando el mundo se pinte bellamente de blanco" },
+  { tiempo: 111.01, texto: "Esparciré esos colores desvanecientes junto a ti" },
+  { tiempo: 114.72, texto: "Hay muchos ángeles blancos por aquí este año" },
+  { tiempo: 118.54, texto: "Respira hondo y mira esas flores que se parecen a ti" },
+  { tiempo: 122.24, texto: "Por favor, siente el calor junto a mí (ah)" },
+  { tiempo: 125.81, texto: "Por favor, abrázame con tus amables y frías manos" },
+  { tiempo: 129.45, texto: "Seguiré protegiéndote" },
+  { tiempo: 133.48, texto: "Por siempre, contigo, dejaré que la blanca nieve caiga sobre mí" },
+  { tiempo: 136.53, texto: "¿Viste la nieve? Como tus ojos" },
+  { tiempo: 140.16, texto: "¿Crees en Papá Noel? Contigo, traeré un tierno" },
+  { tiempo: 143.95, texto: "regalo" },
+  { tiempo: 146.29, texto: "Cada vez que la temporada venga, fría como la punta de tu nariz" },
+  { tiempo: 151.72, texto: "Me enamoro, solo estoy sintiendo" },
+  { tiempo: 155.06, texto: "Por favor, quédate a mi lado, seguiré tu ritmo" },
+  { tiempo: 159.07, texto: "Y cantaré esta canción" },
+  { tiempo: 162.55, texto: "(Me haces querer ser un mejor hombre)" },
+  { tiempo: 166.26, texto: "El mundo entero está lleno de flores blancas" },
+  { tiempo: 172.81, texto: "Haciendo que nuestra atmósfera sea aún más profunda (hey, hey)" },
+  { tiempo: 180.97, texto: "Bajo la luz de la farola" },
+  { tiempo: 187.43, texto: "Deseo que se caigan flores en tu triste sonrisa (sí, eh)" },
+  { tiempo: 194.88, texto: "" }
+];
+const audio = document.getElementById("reproductor-snow");
       const versoEl = document.getElementById("verso-actual");
       if (!audio || !versoEl) return;
 

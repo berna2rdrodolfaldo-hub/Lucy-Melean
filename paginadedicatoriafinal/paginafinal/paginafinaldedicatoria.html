@@ -180,7 +180,7 @@
       width: clamp(110px, 21vw, 240px);
       height: clamp(110px, 21vw, 240px);
       flex-shrink: 0;
-      border-radius: 38px;
+      border-radius: 50%;
       background: radial-gradient(circle at 40% 40%, rgba(255, 214, 92, 0.34), rgba(255, 106, 20, 0.16) 62%, rgba(239, 68, 68, 0.08));
       border: 3.5px solid rgba(255, 165, 38, 0.96);
       box-shadow: 0 0 38px rgba(255, 122, 24, 0.58),
@@ -192,7 +192,7 @@
       content: "";
       position: absolute;
       inset: -22px;
-      border-radius: 48px;
+      border-radius: 50%;
       border: 2.5px dashed rgba(255, 145, 28, 0.82);
       box-shadow: 0 0 26px rgba(255, 115, 20, 0.45);
       animation: fuegoSolExterior 2.6s ease-in-out infinite;
@@ -201,7 +201,7 @@
       content: "";
       position: absolute;
       inset: -38px;
-      border-radius: 58px;
+      border-radius: 50%;
       border: 2px dotted rgba(255, 94, 26, 0.58);
       background: radial-gradient(circle, rgba(255, 120, 20, 0.14) 55%, transparent 80%);
       animation: fuegoSolExterior 3.2s ease-in-out infinite reverse;
@@ -337,15 +337,15 @@
         transform: translateX(14px) rotate(-14deg);
       }
       .adorno-sol {
-        border-radius: 24px;
+        border-radius: 50%;
       }
       .adorno-sol::before {
         inset: -12px;
-        border-radius: 30px;
+        border-radius: 50%;
       }
       .adorno-sol::after {
         inset: -20px;
-        border-radius: 36px;
+        border-radius: 50%;
       }
       .cuadro-interrogacion {
         width: min(56vw, 270px);
@@ -491,3 +491,4 @@
   </script>
 </body>
 </html>
+

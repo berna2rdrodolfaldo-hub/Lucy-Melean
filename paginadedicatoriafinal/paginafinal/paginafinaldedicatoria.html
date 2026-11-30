@@ -18,60 +18,63 @@
       overflow-x: hidden;
     }
 
-    /* Capa ambiental de chispas sutiles y estrellas fugaces */
+    /* Fondo oscuro con destellos suaves que brillan y se apagan, más estrellas fugaces */
     .cielo-ambiente {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background: radial-gradient(circle at 20% 25%, rgba(72, 168, 255, 0.06) 0%, transparent 45%),
-                  radial-gradient(circle at 80% 70%, rgba(255, 132, 48, 0.07) 0%, transparent 48%),
+      background: radial-gradient(circle at 18% 45%, rgba(37, 150, 255, 0.11) 0%, transparent 45%),
+                  radial-gradient(circle at 82% 52%, rgba(255, 115, 29, 0.13) 0%, transparent 48%),
                   #050608;
     }
-    .chispa-sutil {
+    .punto-destello {
       position: absolute;
-      width: 3px;
-      height: 3px;
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
-      background: rgba(255, 210, 145, 0.55);
-      box-shadow: 0 0 8px rgba(255, 175, 85, 0.45);
+      background: rgba(224, 242, 255, 0.9);
+      box-shadow: 0 0 10px rgba(186, 230, 253, 0.75);
       opacity: 0;
-      animation: flotarChispa linear infinite;
+      animation: brillarYApagar ease-in-out infinite;
     }
-    .chispa-sutil.fria {
-      background: rgba(155, 215, 255, 0.5);
-      box-shadow: 0 0 8px rgba(120, 195, 255, 0.4);
+    .punto-destello.calido {
+      background: rgba(255, 224, 150, 0.92);
+      box-shadow: 0 0 11px rgba(255, 168, 76, 0.75);
     }
-    @keyframes flotarChispa {
+    @keyframes brillarYApagar {
       0% {
-        transform: translateY(18px) scale(0.6);
         opacity: 0;
+        transform: scale(0.75);
       }
-      25% {
-        opacity: 0.65;
+      35% {
+        opacity: 0.88;
+        transform: scale(1.15);
       }
-      75% {
-        opacity: 0.35;
+      65% {
+        opacity: 0.88;
+        transform: scale(1.1);
       }
       100% {
-        transform: translateY(-55px) scale(1.05);
         opacity: 0;
+        transform: scale(0.75);
       }
     }
+
     .estrella-fugaz {
       position: absolute;
-      width: 110px;
+      width: 120px;
       height: 2px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.92), rgba(165, 215, 255, 0.35), transparent);
-      box-shadow: 0 0 10px rgba(200, 230, 255, 0.55);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(147, 210, 255, 0.4), transparent);
+      box-shadow: 0 0 12px rgba(186, 230, 253, 0.65);
       opacity: 0;
       transform: rotate(-28deg);
       pointer-events: none;
     }
     .estrella-fugaz.activa {
-      animation: cruzarEstrella 1.15s ease-out forwards;
+      animation: cruzarEstrella 1.2s ease-out forwards;
     }
     @keyframes cruzarEstrella {
       0% {
@@ -80,11 +83,11 @@
       }
       18% {
         opacity: 0.95;
-        transform: translate3d(35px, 18px, 0) rotate(-28deg) scaleX(1);
+        transform: translate3d(38px, 19px, 0) rotate(-28deg) scaleX(1);
       }
       100% {
         opacity: 0;
-        transform: translate3d(240px, 125px, 0) rotate(-28deg) scaleX(0.6);
+        transform: translate3d(250px, 130px, 0) rotate(-28deg) scaleX(0.6);
       }
     }
 
@@ -97,7 +100,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 16px 44px;
+      padding: 28px 16px 48px;
       background: transparent;
       opacity: 1;
       transition: opacity 0.65s ease;
@@ -135,11 +138,11 @@
 
     .contenedor-misterio {
       width: 100%;
-      max-width: 960px;
+      max-width: 1240px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 24px;
+      gap: 26px;
       opacity: 0;
       transform: scale(0.96);
       transition: opacity 0.7s ease, transform 0.7s ease;
@@ -149,75 +152,85 @@
       transform: scale(1);
     }
 
-    /* Escenario dual: Luna izquierda | Recuadro con imagen y borde lunar/solar | Sol con chispas derecha */
     .composicion-dual {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(14px, 3.2vw, 36px);
+      gap: clamp(18px, 4.5vw, 64px);
       width: 100%;
     }
 
+    /* Luna grande y más azul a la izquierda */
     .adorno-luna {
-      width: clamp(54px, 11vw, 108px);
-      height: clamp(54px, 11vw, 108px);
+      width: clamp(110px, 21vw, 240px);
+      height: clamp(110px, 21vw, 240px);
       flex-shrink: 0;
       border-radius: 50%;
-      box-shadow: -18px 4px 0 3px rgba(125, 206, 255, 0.85),
-                  -22px 4px 22px rgba(95, 190, 255, 0.35);
-      transform: translateX(18px) rotate(-14deg);
-      opacity: 0.92;
+      box-shadow: -38px 8px 0 6px #2596ff,
+                  -44px 8px 36px rgba(37, 150, 255, 0.52),
+                  -24px 4px 18px rgba(56, 189, 248, 0.35);
+      transform: translateX(36px) rotate(-14deg);
+      opacity: 0.96;
       pointer-events: none;
     }
 
+    /* Sol grande con más fuego y resplandor a la derecha */
     .adorno-sol {
       position: relative;
-      width: clamp(54px, 11vw, 108px);
-      height: clamp(54px, 11vw, 108px);
+      width: clamp(110px, 21vw, 240px);
+      height: clamp(110px, 21vw, 240px);
       flex-shrink: 0;
-      border-radius: 22px;
-      background: radial-gradient(circle at 35% 35%, rgba(255, 224, 125, 0.25), rgba(255, 125, 45, 0.08));
-      border: 2.5px solid rgba(255, 184, 64, 0.88);
-      box-shadow: 0 0 24px rgba(255, 145, 45, 0.35), inset 0 0 16px rgba(255, 195, 80, 0.16);
+      border-radius: 38px;
+      background: radial-gradient(circle at 40% 40%, rgba(255, 214, 92, 0.34), rgba(255, 106, 20, 0.16) 62%, rgba(239, 68, 68, 0.08));
+      border: 3.5px solid rgba(255, 165, 38, 0.96);
+      box-shadow: 0 0 38px rgba(255, 122, 24, 0.58),
+                  0 0 72px rgba(249, 115, 22, 0.34),
+                  inset 0 0 28px rgba(255, 175, 50, 0.28);
       pointer-events: none;
     }
-    .adorno-sol::before,
+    .adorno-sol::before {
+      content: "";
+      position: absolute;
+      inset: -22px;
+      border-radius: 48px;
+      border: 2.5px dashed rgba(255, 145, 28, 0.82);
+      box-shadow: 0 0 26px rgba(255, 115, 20, 0.45);
+      animation: fuegoSolExterior 2.6s ease-in-out infinite;
+    }
     .adorno-sol::after {
       content: "";
       position: absolute;
-      inset: -14px;
-      border-radius: 28px;
-      border: 1.5px dashed rgba(255, 175, 58, 0.55);
-      animation: pulsoSol 3.4s ease-in-out infinite;
+      inset: -38px;
+      border-radius: 58px;
+      border: 2px dotted rgba(255, 94, 26, 0.58);
+      background: radial-gradient(circle, rgba(255, 120, 20, 0.14) 55%, transparent 80%);
+      animation: fuegoSolExterior 3.2s ease-in-out infinite reverse;
     }
-    .adorno-sol::after {
-      inset: -24px;
-      border-radius: 34px;
-      border-style: dotted;
-      border-color: rgba(255, 135, 45, 0.35);
-      animation-delay: 1.2s;
-    }
-    @keyframes pulsoSol {
-      0%, 100% { transform: scale(0.97); opacity: 0.45; }
-      50% { transform: scale(1.04); opacity: 0.85; }
+    @keyframes fuegoSolExterior {
+      0%, 100% {
+        transform: scale(0.96) rotate(0deg);
+        opacity: 0.72;
+      }
+      50% {
+        transform: scale(1.06) rotate(4deg);
+        opacity: 1;
+      }
     }
 
     .cuadro-interrogacion {
-      width: min(74vw, 450px);
+      width: min(68vw, 410px);
       aspect-ratio: 1 / 1;
       border-radius: 24px;
       background-color: #090b10;
       background-image:
-        linear-gradient(115deg, rgba(56, 189, 248, 0.18) 0%, rgba(10, 13, 20, 0.72) 48%, rgba(10, 13, 20, 0.72) 52%, rgba(251, 113, 133, 0.16) 76%, rgba(251, 146, 60, 0.22) 100%),
+        linear-gradient(90deg, rgba(37, 150, 255, 0.28) 0%, rgba(56, 189, 248, 0.14) 45%, rgba(8, 11, 18, 0.65) 50%, rgba(255, 120, 28, 0.22) 78%, rgba(255, 90, 20, 0.32) 100%),
         url("../fondos/luciana%20fondo.png");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      border: 2px solid transparent;
-      background-origin: border-box;
-      box-shadow: -10px 0 28px rgba(56, 189, 248, 0.24),
-                  10px 0 28px rgba(251, 146, 60, 0.26),
-                  0 24px 70px rgba(0, 0, 0, 0.9);
+      box-shadow: -16px 0 38px rgba(37, 150, 255, 0.42),
+                  18px 0 42px rgba(255, 115, 24, 0.46),
+                  0 24px 70px rgba(0, 0, 0, 0.92);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -231,34 +244,32 @@
       user-select: none;
     }
 
-    /* Borde dividido izquierda fría / derecha cálida */
     .cuadro-interrogacion::before {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: 24px;
-      border-top: 2.5px solid rgba(125, 211, 252, 0.8);
-      border-bottom: 2.5px solid rgba(251, 146, 60, 0.8);
-      border-left: 2.5px solid rgba(56, 189, 248, 0.92);
-      border-right: 2.5px solid rgba(251, 146, 60, 0.95);
+      border-top: 2.5px solid rgba(56, 189, 248, 0.88);
+      border-bottom: 2.5px solid rgba(255, 130, 35, 0.9);
+      border-left: 3px solid #2596ff;
+      border-right: 3px solid #ff7b1c;
       pointer-events: none;
       z-index: 2;
     }
 
-    /* Velo oscuro suave para que la imagen y el "?" se lean con claridad */
     .cuadro-interrogacion::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(5, 7, 12, 0.42) 0%, rgba(5, 7, 12, 0.72) 100%);
+      background: radial-gradient(circle at 50% 50%, rgba(5, 7, 12, 0.38) 0%, rgba(5, 7, 12, 0.68) 100%);
       z-index: 1;
       pointer-events: none;
     }
 
     .cuadro-interrogacion:hover {
       transform: translateY(-4px) scale(1.015);
-      box-shadow: -14px 0 34px rgba(56, 189, 248, 0.36),
-                  14px 0 34px rgba(251, 146, 60, 0.38),
+      box-shadow: -20px 0 46px rgba(37, 150, 255, 0.56),
+                  22px 0 52px rgba(255, 115, 24, 0.6),
                   0 28px 80px rgba(0, 0, 0, 0.95);
     }
 
@@ -269,7 +280,7 @@
     }
 
     .signo-interrogacion {
-      font-size: clamp(4.6rem, 16vw, 8.8rem);
+      font-size: clamp(4.4rem, 15vw, 8.4rem);
       font-weight: 700;
       line-height: 1;
       color: #ffffff;
@@ -280,7 +291,7 @@
       font-size: 0.92rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.85);
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
 
@@ -311,24 +322,33 @@
       display: none;
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 780px) {
       .composicion-dual {
-        gap: 10px;
+        gap: 12px;
       }
       .adorno-luna,
       .adorno-sol {
-        width: 42px;
-        height: 42px;
+        width: 76px;
+        height: 76px;
       }
       .adorno-luna {
-        box-shadow: -10px 2px 0 2px rgba(125, 206, 255, 0.85),
-                    -12px 2px 14px rgba(95, 190, 255, 0.35);
-        transform: translateX(10px) rotate(-14deg);
+        box-shadow: -18px 4px 0 4px #2596ff,
+                    -22px 4px 22px rgba(37, 150, 255, 0.5);
+        transform: translateX(14px) rotate(-14deg);
       }
-      .adorno-sol::before { inset: -8px; }
-      .adorno-sol::after { inset: -14px; }
+      .adorno-sol {
+        border-radius: 24px;
+      }
+      .adorno-sol::before {
+        inset: -12px;
+        border-radius: 30px;
+      }
+      .adorno-sol::after {
+        inset: -20px;
+        border-radius: 36px;
+      }
       .cuadro-interrogacion {
-        width: min(64vw, 310px);
+        width: min(56vw, 270px);
       }
     }
   </style>
@@ -354,21 +374,19 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // Chispas discretas en el fondo (sin saturar)
       const cielo = document.getElementById("cielo-ambiente");
       if (cielo) {
-        const totalChispas = 18;
-        for (let i = 0; i < totalChispas; i++) {
-          const spark = document.createElement("span");
-          spark.className = "chispa-sutil" + (i % 2 === 0 ? " fria" : "");
-          spark.style.left = `${(Math.random() * 94) + 3}%`;
-          spark.style.top = `${(Math.random() * 88) + 6}%`;
-          spark.style.animationDuration = `${(Math.random() * 4.5 + 4.5).toFixed(1)}s`;
-          spark.style.animationDelay = `${(Math.random() * 5).toFixed(1)}s`;
-          cielo.appendChild(spark);
+        const totalPuntos = 20;
+        for (let i = 0; i < totalPuntos; i++) {
+          const dot = document.createElement("span");
+          dot.className = "punto-destello" + (i % 2 === 1 ? " calido" : "");
+          dot.style.left = `${(Math.random() * 94) + 3}%`;
+          dot.style.top = `${(Math.random() * 88) + 6}%`;
+          dot.style.animationDuration = `${(Math.random() * 3.5 + 4.5).toFixed(1)}s`;
+          dot.style.animationDelay = `${(Math.random() * 5).toFixed(1)}s`;
+          cielo.appendChild(dot);
         }
 
-        // Estrellas fugaces ocasionales
         function lanzarEstrellaFugaz() {
           const star = document.createElement("span");
           star.className = "estrella-fugaz";
@@ -473,4 +491,3 @@
   </script>
 </body>
 </html>
-

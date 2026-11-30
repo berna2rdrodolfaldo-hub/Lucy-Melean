@@ -11,10 +11,32 @@
     body.top-uno-oscuro {
       margin: 0;
       min-height: 100vh;
-      background: #050608 !important;
-      background-image: none !important;
+      background-color: #050608 !important;
+      background-image: url("../fondos/luciana%20fondo.png") !important;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
       color: #ffffff;
       overflow-x: hidden;
+    }
+    body.top-uno-oscuro::before {
+      content: "" !important;
+      display: block !important;
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(5, 7, 12, 0.85) 0%, rgba(10, 13, 22, 0.76) 55%, rgba(5, 7, 12, 0.90) 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .escenario-top-uno {
+      position: relative;
+      z-index: 1;
+    }
+    @media (max-width: 840px) {
+      body.top-uno-oscuro {
+        background-attachment: scroll !important;
+      }
     }
     body.top-uno-oscuro::before,
     body.top-uno-oscuro::after {
@@ -303,3 +325,4 @@
   </script>
 </body>
 </html>
+

@@ -3,18 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Top Cinco — Top Cinco — Canción</title>
+  <title>Top 5 — Top Cinco — Canción</title>
   <link rel="stylesheet" href="../../styles-css/global.css" />
   <link rel="stylesheet" href="../../styles-css/musica.css" />
+  <style id="estilo-top-adaptable">
+    * { box-sizing: border-box; }
+    body.top-fondo-luciana {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #050608;
+      background-image: url("../fondos/luciana%20fondo.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #ffffff;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body.top-fondo-luciana::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(5, 7, 12, 0.84) 0%, rgba(10, 13, 22, 0.74) 55%, rgba(5, 7, 12, 0.88) 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .detalle-cancion.top-tarjeta-adaptable {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 960px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 28px 18px 44px;
+      display: grid;
+      grid-template-columns: minmax(260px, 380px) minmax(280px, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+    .recuadro-imagen-cancion.top-recuadro-adaptable {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(12, 15, 24, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .recuadro-imagen-cancion.top-recuadro-adaptable img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    .panel-reproductor-cancion.top-panel-adaptable {
+      background: rgba(12, 15, 24, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .etiqueta-top-badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+    #titulo-cancion {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      line-height: 1.2;
+      color: #ffffff;
+    }
+    #reproductor-detalle {
+      width: 100%;
+      border-radius: 10px;
+    }
+    @media (max-width: 780px) {
+      body.top-fondo-luciana {
+        background-attachment: scroll;
+      }
+      .detalle-cancion.top-tarjeta-adaptable {
+        grid-template-columns: 1fr;
+        padding: 20px 14px 36px;
+        gap: 18px;
+        align-content: center;
+      }
+      .recuadro-imagen-cancion.top-recuadro-adaptable {
+        max-width: min(86vw, 340px);
+        margin: 0 auto;
+      }
+      .panel-reproductor-cancion.top-panel-adaptable {
+        padding: 18px 16px;
+      }
+    }
+  </style>
 </head>
-<body>
-  <main class="detalle-cancion">
-    <div class="recuadro-imagen-cancion">
-      <img id="imagen-cancion" src="" alt="Dedicatoria de Top Cinco — Canción" style="display:none;" />
+<body class="top-fondo-luciana">
+  <main class="detalle-cancion top-tarjeta-adaptable">
+    <div class="recuadro-imagen-cancion top-recuadro-adaptable">
+      <img id="imagen-cancion" src="../fondos/luciana%20fondo.png" alt="Fondo de Top 5" />
     </div>
 
-    <div class="panel-reproductor-cancion">
-      <span class="etiqueta-top">Top 5</span>
+    <div class="panel-reproductor-cancion top-panel-adaptable">
+      <span class="etiqueta-top-badge">Top 5</span>
       <h1 id="titulo-cancion">Top Cinco — Canción</h1>
       <audio id="reproductor-detalle" controls preload="metadata"></audio>
       <a href="paginafinaldedicatoria.html?puesto=0" class="boton">Volver al misterio</a>

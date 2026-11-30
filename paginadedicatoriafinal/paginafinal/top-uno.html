@@ -179,9 +179,9 @@
       </div>
     </section>
 
-    <section class="panel-letra-completa" aria-label="Letra completa sincronizada">
+    <section class="panel-letra-completa" aria-label="Letra sincronizada">
       <div class="cabecera-letra">
-        <h2>Letra completa</h2>
+        <h2>Letra en vivo</h2>
         <span id="estado-letra" class="estado-letra">Reproduce para seguir</span>
       </div>
       <div id="contenedor-versos" class="contenedor-versos"></div>
@@ -191,67 +191,57 @@
   <script src="../../musica.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const versos = [
-        "No",
-        "No, no me llores",
-        "No me vayas a hacer llorar a mí",
-        "Dame, dame tu mano",
-        "Inténtalo, mi niña",
-        "Quiero verte reír",
-        "Abrázame fuerte",
-        "Ven corriendo a mí",
-        "Te quiero, te quiero, te quiero",
-        "Y no hago otra cosa",
-        "Que pensar en ti",
-        "Tú, tú estás dormida",
-        "Y yo te abrazo y siento que respiras",
-        "Sueño con tu sonrisa",
-        "Te beso muy despacio en las mejillas",
-        "Necesito verte",
-        "Donde quiera que estés",
-        "Te quiero, te quiero, te quiero",
-        "Y no hago otra cosa",
-        "Que pensar en ti",
-        "Solo vivo y respiro para ti",
-        "Te quiero, te quiero",
-        "Te quiero, te quiero",
-        "Abrázame fuerte",
-        "Ven corriendo a mí",
-        "Déjame que te diga",
-        "Otra vez que te quiero",
-        "Te quiero, te quiero",
-        "Te quiero",
-        "(Déjame que te diga otra vez que te quiero, te quiero, te quiero)",
-        "Te quiero",
-        "(Déjame que te diga otra vez que te quiero, te quiero, te quiero)",
-        "Te quiero, te quiero",
-        "Te quiero",
-        "(Te quiero)"
+      const cues = [
+        { tiempo: 20,  texto: "No" },
+        { tiempo: 22,  texto: "No, no me llores" },
+        { tiempo: 25,  texto: "No me vayas a hacer llorar a mí" },
+        { tiempo: 32,  texto: "Dame, dame tu mano" },
+        { tiempo: 39,  texto: "Inténtalo, mi niña" },
+        { tiempo: 41,  texto: "Quiero verte reír" },
+        { tiempo: 46,  texto: "Abrázame fuerte" },
+        { tiempo: 49,  texto: "Ven corriendo a mí" },
+        { tiempo: 52,  texto: "Te quiero, te quiero, te quiero" },
+        { tiempo: 55,  texto: "Y no hago otra cosa" },
+        { tiempo: 58,  texto: "Que pensar en ti" },
+        { tiempo: 71,  texto: "Tú, tú estás dormida" },
+        { tiempo: 77,  texto: "Y yo te abrazo y siento que respiras" },
+        { tiempo: 83,  texto: "Sueño con tu sonrisa" },
+        { tiempo: 90,  texto: "Te beso muy despacio en las mejillas" },
+        { tiempo: 96,  texto: "Necesito verte" },
+        { tiempo: 99,  texto: "Donde quiera que estés" },
+        { tiempo: 103, texto: "Te quiero, te quiero, te quiero" },
+        { tiempo: 105, texto: "Y no hago otra cosa" },
+        { tiempo: 109, texto: "Que pensar en ti" },
+        { tiempo: 111, texto: "Solo vivo y respiro para ti" },
+        { tiempo: 117, texto: "Te quiero, te quiero" },
+        { tiempo: 128, texto: "Te quiero, te quiero" },
+        { tiempo: 170, texto: "Abrázame fuerte" },
+        { tiempo: 173, texto: "Ven corriendo a mí" },
+        { tiempo: 176, texto: "Déjame que te diga" },
+        { tiempo: 177, texto: "Otra vez que te quiero" },
+        { tiempo: 183, texto: "Te quiero" },
+        { tiempo: 185, texto: "Te quiero" },
+        { tiempo: 186, texto: "(Déjame que te diga otra vez que te quiero, te quiero, te quiero)" },
+        { tiempo: 191, texto: "Te quiero" },
+        { tiempo: 192, texto: "(Déjame que te diga otra vez que te quiero, te quiero, te quiero)" },
+        { tiempo: 198, texto: "Te quiero" },
+        { tiempo: 200, texto: "Te quiero" },
+        { tiempo: 204, texto: "Te quiero" },
+        { tiempo: 209, texto: "(Te quiero<3)" }
       ];
 
       const audio = document.getElementById("reproductor-detalle");
       const contenedor = document.getElementById("contenedor-versos");
       const estado = document.getElementById("estado-letra");
 
-      if (!audio || !contenedor || !versos.length) return;
+      if (!audio || !contenedor || !cues.length) return;
 
-      function obtenerTiempos() {
-        const dur = audio.duration;
-        if (dur && Number.isFinite(dur) && dur > 5) {
-          const paso = dur / versos.length;
-          return versos.map((_, i) => i * paso);
-        }
-        return versos.map((_, i) => i * 8);
-      }
-
-      let tiempos = obtenerTiempos();
-      const elementos = versos.map((texto, idx) => {
+      const elementos = cues.map((item, idx) => {
         const p = document.createElement("p");
         p.className = "verso-linea";
-        p.textContent = texto;
+        p.textContent = item.texto;
         p.addEventListener("click", () => {
-          tiempos = obtenerTiempos();
-          audio.currentTime = tiempos[idx] || 0;
+          audio.currentTime = item.tiempo;
           audio.play().catch(() => {});
           sincronizar();
         });
@@ -262,12 +252,11 @@
       let ultimoActivo = -1;
 
       function sincronizar() {
-        tiempos = obtenerTiempos();
         const actual = audio.currentTime || 0;
-        let idxActivo = 0;
+        let idxActivo = -1;
 
-        for (let i = 0; i < tiempos.length; i++) {
-          if (actual >= tiempos[i]) {
+        for (let i = 0; i < cues.length; i++) {
+          if (actual >= cues[i].tiempo) {
             idxActivo = i;
           } else {
             break;
@@ -276,6 +265,7 @@
 
         elementos.forEach((el, i) => {
           el.classList.remove("activo", "pasado");
+          if (idxActivo === -1) return;
           if (i === idxActivo) {
             el.classList.add("activo");
           } else if (i < idxActivo) {
@@ -283,22 +273,24 @@
           }
         });
 
-        if (idxActivo !== ultimoActivo) {
+        if (idxActivo !== -1 && idxActivo !== ultimoActivo) {
           ultimoActivo = idxActivo;
           elementos[idxActivo]?.scrollIntoView({ behavior: "smooth", block: "center" });
           if (estado) {
             estado.textContent = `Línea ${idxActivo + 1} / ${elementos.length}`;
           }
+        } else if (idxActivo === -1 && ultimoActivo !== -1) {
+          ultimoActivo = -1;
+          if (estado) estado.textContent = "Intro instrumental...";
         }
       }
 
-      audio.addEventListener("loadedmetadata", () => {
-        tiempos = obtenerTiempos();
-      });
       audio.addEventListener("timeupdate", sincronizar);
       audio.addEventListener("seeked", sincronizar);
       audio.addEventListener("play", () => {
-        if (estado) estado.textContent = "Reproduciendo...";
+        if (estado && (audio.currentTime || 0) < cues[0].tiempo) {
+          estado.textContent = "Intro instrumental...";
+        }
         sincronizar();
       });
       audio.addEventListener("pause", () => {

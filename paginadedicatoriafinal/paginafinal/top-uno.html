@@ -6,169 +6,172 @@
   <title>Top 1 — Hombres G - Te quiero</title>
   <link rel="stylesheet" href="../../styles-css/global.css" />
   <link rel="stylesheet" href="../../styles-css/musica.css" />
-  <style id="estilo-top-uno-karaoke">
+  <style id="estilo-top-uno-recuadro">
     * { box-sizing: border-box; }
-    body.top-uno-page {
+    body.top-uno-oscuro {
       margin: 0;
       min-height: 100vh;
-      background-color: #07090e;
-      background-image: url("../fondos/Hombres%20G%20-%20Te%20quiero.png");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
+      background: #050608 !important;
+      background-image: none !important;
       color: #ffffff;
-      position: relative;
       overflow-x: hidden;
     }
-    body.top-uno-page::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(6, 8, 13, 0.82) 0%, rgba(10, 13, 22, 0.72) 55%, rgba(6, 8, 13, 0.86) 100%);
-      z-index: 0;
-      pointer-events: none;
+    body.top-uno-oscuro::before,
+    body.top-uno-oscuro::after {
+      display: none !important;
+      content: none !important;
     }
     .escenario-top-uno {
-      position: relative;
-      z-index: 1;
       min-height: 100vh;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 32px 20px 48px;
+      padding: 28px 20px 44px;
       display: grid;
-      grid-template-columns: minmax(280px, 400px) minmax(300px, 1fr);
+      grid-template-columns: minmax(290px, 390px) minmax(320px, 1fr);
       gap: 28px;
-      align-items: center;
+      align-items: start;
     }
-    .panel-top-uno {
-      background: rgba(14, 18, 28, 0.78);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+    .panel-izquierdo-top {
+      background: #0e1118;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 20px;
-      padding: 26px 24px;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+      padding: 20px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
+    }
+    .recuadro-foto-top {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #141822;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .recuadro-foto-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
     }
     .badge-top-uno {
       display: inline-block;
       width: fit-content;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      background: rgba(30, 215, 96, 0.18);
-      color: #6df29c;
-      border: 1px solid rgba(30, 215, 96, 0.35);
+      background: rgba(255, 255, 255, 0.1);
+      color: #e6ebf5;
     }
     .titulo-top-uno {
       margin: 0;
-      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
-      line-height: 1.15;
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      line-height: 1.2;
       color: #ffffff;
-    }
-    .subtitulo-top-uno {
-      margin: 0;
-      font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.72);
     }
     #reproductor-detalle {
       width: 100%;
-      margin-top: 4px;
       border-radius: 10px;
     }
     .acciones-top-uno {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 6px;
+      gap: 10px;
+      margin-top: 2px;
     }
-    .panel-karaoke {
-      background: rgba(12, 15, 24, 0.82);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.7);
+    .panel-letra-completa {
+      background: #0e1118;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
       display: flex;
       flex-direction: column;
-      max-height: 76vh;
+      height: min(82vh, 720px);
     }
-    .encabezado-karaoke {
+    .cabecera-letra {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .encabezado-karaoke h2 {
+    .cabecera-letra h2 {
       margin: 0;
-      font-size: 1.05rem;
-      letter-spacing: 0.04em;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.85);
+      color: #ffffff;
     }
-    .estado-karaoke {
+    .estado-letra {
       font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.55);
+      color: rgba(255, 255, 255, 0.58);
     }
-    .lista-letras {
+    .contenedor-versos {
+      flex: 1;
       overflow-y: auto;
-      padding: 12px 6px 28px;
+      padding: 12px 6px 40px;
       scroll-behavior: smooth;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       scrollbar-width: thin;
       scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
     }
-    .linea-letra {
+    .verso-linea {
       margin: 0;
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: clamp(1.05rem, 2vw, 1.38rem);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: clamp(1rem, 1.85vw, 1.26rem);
       font-weight: 600;
-      line-height: 1.38;
-      color: rgba(255, 255, 255, 0.36);
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.35);
       cursor: pointer;
-      transition: transform 0.25s ease, color 0.25s ease, background 0.25s ease;
+      transition: color 0.22s ease, background 0.22s ease, transform 0.22s ease;
     }
-    .linea-letra:hover {
-      color: rgba(255, 255, 255, 0.72);
+    .verso-linea:hover {
+      color: rgba(255, 255, 255, 0.78);
       background: rgba(255, 255, 255, 0.05);
     }
-    .linea-letra.pasada {
-      color: rgba(255, 255, 255, 0.56);
+    .verso-linea.pasado {
+      color: rgba(255, 255, 255, 0.58);
     }
-    .linea-letra.activa {
+    .verso-linea.activo {
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.11);
-      transform: scale(1.02) translateX(4px);
-      text-shadow: 0 2px 16px rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateX(4px);
     }
-    @media (max-width: 820px) {
+    @media (max-width: 840px) {
       .escenario-top-uno {
         grid-template-columns: 1fr;
-        padding-top: 20px;
+        padding-top: 18px;
       }
-      .panel-karaoke {
-        max-height: 55vh;
+      .recuadro-foto-top {
+        max-width: 300px;
+        margin: 0 auto;
+      }
+      .panel-letra-completa {
+        height: 62vh;
       }
     }
   </style>
 </head>
-<body class="top-uno-page">
+<body class="top-uno-oscuro">
   <main class="escenario-top-uno">
-    <section class="panel-top-uno">
-      <span class="badge-top-uno">Top 1 · Dedicatoria Final</span>
+    <section class="panel-izquierdo-top">
+      <div class="recuadro-foto-top">
+        <img id="imagen-cancion" src="../fondos/Hombres%20G%20-%20Te%20quiero.png" alt="Hombres G - Te quiero" />
+      </div>
+      <span class="badge-top-uno">Top 1</span>
       <h1 id="titulo-cancion" class="titulo-top-uno">Hombres G - Te quiero</h1>
-      <p class="subtitulo-top-uno">Escucha la canción y sigue la letra resaltada en tiempo real.</p>
       <audio id="reproductor-detalle" controls preload="metadata" src="../audios/Hombres%20G%20-%20Te%20quiero%20(Audio%20Oficial).mp3"></audio>
       <div class="acciones-top-uno">
         <a href="paginafinaldedicatoria.html?puesto=4" class="boton">Volver al misterio</a>
@@ -176,111 +179,133 @@
       </div>
     </section>
 
-    <section class="panel-karaoke" aria-label="Letra sincronizada">
-      <div class="encabezado-karaoke">
-        <h2>Letra en vivo</h2>
-        <span id="estado-karaoke" class="estado-karaoke">Toca una línea o reproduce el audio</span>
+    <section class="panel-letra-completa" aria-label="Letra completa sincronizada">
+      <div class="cabecera-letra">
+        <h2>Letra completa</h2>
+        <span id="estado-letra" class="estado-letra">Reproduce para seguir</span>
       </div>
-      <div id="lista-letras" class="lista-letras"></div>
+      <div id="contenedor-versos" class="contenedor-versos"></div>
     </section>
   </main>
 
   <script src="../../musica.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // Cita breve de referencia (hasta 4 líneas); pega el resto de estrofas desde tu fuente en Google si lo deseas
-      const lineasLetra = [
-        { tiempo: 0,  texto: "Abrázame fuerte" },
-        { tiempo: 5,  texto: "Ven corriendo a mí" },
-        { tiempo: 10, texto: "Te quiero, te quiero, te quiero" },
-        { tiempo: 16, texto: "Y no hago otra cosa que pensar en ti" }
+      const versos = [
+        "No",
+        "No, no me llores",
+        "No me vayas a hacer llorar a mí",
+        "Dame, dame tu mano",
+        "Inténtalo, mi niña",
+        "Quiero verte reír",
+        "Abrázame fuerte",
+        "Ven corriendo a mí",
+        "Te quiero, te quiero, te quiero",
+        "Y no hago otra cosa",
+        "Que pensar en ti",
+        "Tú, tú estás dormida",
+        "Y yo te abrazo y siento que respiras",
+        "Sueño con tu sonrisa",
+        "Te beso muy despacio en las mejillas",
+        "Necesito verte",
+        "Donde quiera que estés",
+        "Te quiero, te quiero, te quiero",
+        "Y no hago otra cosa",
+        "Que pensar en ti",
+        "Solo vivo y respiro para ti",
+        "Te quiero, te quiero",
+        "Te quiero, te quiero",
+        "Abrázame fuerte",
+        "Ven corriendo a mí",
+        "Déjame que te diga",
+        "Otra vez que te quiero",
+        "Te quiero, te quiero",
+        "Te quiero",
+        "(Déjame que te diga otra vez que te quiero, te quiero, te quiero)",
+        "Te quiero",
+        "(Déjame que te diga otra vez que te quiero, te quiero, te quiero)",
+        "Te quiero, te quiero",
+        "Te quiero",
+        "(Te quiero)"
       ];
 
       const audio = document.getElementById("reproductor-detalle");
-      const lista = document.getElementById("lista-letras");
-      const estado = document.getElementById("estado-karaoke");
+      const contenedor = document.getElementById("contenedor-versos");
+      const estado = document.getElementById("estado-letra");
 
-      if (!audio || !lista) return;
+      if (!audio || !contenedor || !versos.length) return;
 
-      // Si el audio tiene duración real y las líneas no tienen tiempo fijo personalizado, distribuye proporcionalmente
-      function calcularTiemposEfectivos() {
-        const duracion = audio.duration;
-        if (duracion && Number.isFinite(duracion) && duracion > 10) {
-          const paso = duracion / lineasLetra.length;
-          return lineasLetra.map((item, idx) => ({
-            texto: item.texto,
-            tiempo: idx === 0 ? 0 : idx * paso
-          }));
+      function obtenerTiempos() {
+        const dur = audio.duration;
+        if (dur && Number.isFinite(dur) && dur > 5) {
+          const paso = dur / versos.length;
+          return versos.map((_, i) => i * paso);
         }
-        return lineasLetra;
+        return versos.map((_, i) => i * 8);
       }
 
-      let cueList = calcularTiemposEfectivos();
-      const nodos = cueList.map((item, index) => {
+      let tiempos = obtenerTiempos();
+      const elementos = versos.map((texto, idx) => {
         const p = document.createElement("p");
-        p.className = "linea-letra";
-        p.textContent = item.texto;
-        p.dataset.index = String(index);
+        p.className = "verso-linea";
+        p.textContent = texto;
         p.addEventListener("click", () => {
-          cueList = calcularTiemposEfectivos();
-          audio.currentTime = cueList[index].tiempo;
+          tiempos = obtenerTiempos();
+          audio.currentTime = tiempos[idx] || 0;
           audio.play().catch(() => {});
-          actualizarKaraoke();
+          sincronizar();
         });
-        lista.appendChild(p);
+        contenedor.appendChild(p);
         return p;
       });
 
-      let ultimoIndice = -1;
+      let ultimoActivo = -1;
 
-      function actualizarKaraoke() {
-        cueList = calcularTiemposEfectivos();
-        const t = audio.currentTime || 0;
-        let activo = 0;
+      function sincronizar() {
+        tiempos = obtenerTiempos();
+        const actual = audio.currentTime || 0;
+        let idxActivo = 0;
 
-        for (let i = 0; i < cueList.length; i++) {
-          if (t >= cueList[i].tiempo) {
-            activo = i;
+        for (let i = 0; i < tiempos.length; i++) {
+          if (actual >= tiempos[i]) {
+            idxActivo = i;
           } else {
             break;
           }
         }
 
-        nodos.forEach((nodo, idx) => {
-          nodo.classList.remove("activa", "pasada");
-          if (idx === activo) {
-            nodo.classList.add("activa");
-          } else if (idx < activo) {
-            nodo.classList.add("pasada");
+        elementos.forEach((el, i) => {
+          el.classList.remove("activo", "pasado");
+          if (i === idxActivo) {
+            el.classList.add("activo");
+          } else if (i < idxActivo) {
+            el.classList.add("pasado");
           }
         });
 
-        if (activo !== ultimoIndice) {
-          ultimoIndice = activo;
-          const nodoActivo = nodos[activo];
-          if (nodoActivo) {
-            nodoActivo.scrollIntoView({ behavior: "smooth", block: "center" });
-          }
+        if (idxActivo !== ultimoActivo) {
+          ultimoActivo = idxActivo;
+          elementos[idxActivo]?.scrollIntoView({ behavior: "smooth", block: "center" });
           if (estado) {
-            estado.textContent = `Línea ${activo + 1} de ${nodos.length}`;
+            estado.textContent = `Línea ${idxActivo + 1} / ${elementos.length}`;
           }
         }
       }
 
       audio.addEventListener("loadedmetadata", () => {
-        cueList = calcularTiemposEfectivos();
+        tiempos = obtenerTiempos();
       });
-      audio.addEventListener("timeupdate", actualizarKaraoke);
-      audio.addEventListener("seeked", actualizarKaraoke);
+      audio.addEventListener("timeupdate", sincronizar);
+      audio.addEventListener("seeked", sincronizar);
       audio.addEventListener("play", () => {
-        if (estado) estado.textContent = "Reproduciendo letra...";
-        actualizarKaraoke();
+        if (estado) estado.textContent = "Reproduciendo...";
+        sincronizar();
       });
       audio.addEventListener("pause", () => {
-        if (estado && !audio.ended) estado.textContent = "En pausa";
+        if (estado && !audio.ended) estado.textContent = "Pausado";
       });
       audio.addEventListener("ended", () => {
-        if (estado) estado.textContent = "Finalizado";
+        if (estado) estado.textContent = "Terminó";
       });
     });
   </script>

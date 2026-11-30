@@ -4,10 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Top 4 — V &amp; Peakboy - Snow Flower</title>
+
   <link rel="stylesheet" href="../../styles-css/global.css" />
   <link rel="stylesheet" href="../../styles-css/musica.css" />
+
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -19,31 +24,34 @@
       font-family: inherit;
       overflow: hidden;
     }
+
     .escena-snow-flower {
       position: relative;
       width: 100vw;
       height: 100dvh;
       overflow: hidden;
     }
+
+    /* IMAGEN DE FONDO SIN OSCURECER */
     .foto-snow-flower {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center;
       display: block;
-      filter: brightness(0.76) contrast(1.08) saturate(1.12);
     }
-    .capa-oscura-suave {
+
+    /* NIEVE */
+    .nieve-snow-flower {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(5, 8, 15, 0.28) 0%,
-        rgba(5, 8, 15, 0.08) 50%,
-        rgba(5, 8, 15, 0.45) 100%
-      );
+      width: 100%;
+      height: 100%;
+      z-index: 1;
       pointer-events: none;
     }
+
+    /* LETRA */
     .verso-flotante-limpio {
       position: absolute;
       top: clamp(24px, 7vh, 72px);
@@ -62,6 +70,8 @@
       pointer-events: none;
       z-index: 2;
     }
+
+    /* REPRODUCTOR */
     .reproductor-interno {
       position: absolute;
       left: clamp(16px, 4vw, 44px);
@@ -74,6 +84,8 @@
       backdrop-filter: blur(6px);
       z-index: 3;
     }
+
+    /* BOTÓN VOLVER */
     .boton-volver-interno {
       position: absolute;
       right: clamp(16px, 4vw, 44px);
@@ -92,10 +104,13 @@
       backdrop-filter: blur(6px);
       transition: background 0.2s ease, transform 0.2s ease;
     }
+
     .boton-volver-interno:hover {
       background: rgba(25, 34, 54, 0.9);
       transform: translateY(-1px);
     }
+
+    /* CELULAR */
     @media (max-width: 640px) {
       .reproductor-interno {
         left: 12px;
@@ -103,10 +118,12 @@
         width: calc(100vw - 24px);
         max-width: calc(100vw - 24px);
       }
+
       .boton-volver-interno {
         right: 12px;
         bottom: 14px;
       }
+
       .verso-flotante-limpio {
         top: 20px;
         left: 14px;
@@ -115,15 +132,25 @@
     }
   </style>
 </head>
+
 <body>
+
   <main class="escena-snow-flower">
+
+    <!-- IMAGEN DE FONDO -->
     <img
       class="foto-snow-flower"
       src="../fondos/snow%20flower.png"
       alt="Snow Flower (feat. Peakboy) by V"
     />
-    <div class="capa-oscura-suave"></div>
+
+    <!-- NIEVE ANIMADA -->
+    <canvas class="nieve-snow-flower" id="nieve-snow"></canvas>
+
+    <!-- LETRAS -->
     <p id="verso-actual" class="verso-flotante-limpio" aria-live="polite"></p>
+
+    <!-- AUDIO -->
     <audio
       id="reproductor-snow"
       class="reproductor-interno"
@@ -131,67 +158,186 @@
       preload="metadata"
       src="../audios/Snow%20Flower%20(feat.%20Peakboy)%20by%20V.mp3"
     ></audio>
-    <a href="paginafinaldedicatoria.html" class="boton-volver-interno">Volver</a>
+
+    <!-- VOLVER -->
+    <a href="paginafinaldedicatoria.html" class="boton-volver-interno">
+      Volver
+    </a>
+
   </main>
 
   <script src="../../musica.js"></script>
+
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-const cues = [
-  { tiempo: 14.82,  fin: 21.20,  texto: "Oye, nieve, vienes hoy" },
-  { tiempo: 24.87,  fin: 29.79,  texto: "¿Cómo debo prepararme? Estoy listo para darte la bienvenida, sí (sí)" },
-  { tiempo: 29.79,  fin: 35.80,  texto: "Gris, cayendo en la pantalla vacía" },
-  { tiempo: 35.80,  fin: 44.11,  texto: "Puedes cubrirla, te daré el mundo (te lo daré a ti)" },
-  { tiempo: 44.11,  fin: 51.32,  texto: "En esta fría estación, el hecho de que estés aquí es un evento especial" },
-  { tiempo: 51.32,  fin: 59.32,  texto: "Mis colores azul y gris se van a derritir con tu calor (o-o-oh)" },
-  { tiempo: 59.32,  fin: 66.60,  texto: "Navidad sin ti simplemente no sería Navidad" },
-  { tiempo: 66.60,  fin: 73.89,  texto: "Muérdagos brillantes arriba de nosotros, solo somos tú y yo (Te amo)" },
-  { tiempo: 73.89,  fin: 80.46,  texto: "El mundo entero está lleno de flores blancas" },
-  { tiempo: 80.46,  fin: 88.66,  texto: "Haciendo nuestro tiempo aún más especial (eh, eh)" },
-  { tiempo: 88.66,  fin: 95.04,  texto: "En estos tiempos estáticos" },
-  { tiempo: 95.04,  fin: 104.02, texto: "Deseo que se caigan flores en tu triste sonrisa (eh, eh)" },
-  { tiempo: 104.02, fin: 106.77, texto: "(Ladies and gentlemen, Peakboy)" },
-  { tiempo: 106.77, fin: 111.01, texto: "Sí, cuando el mundo se pinte bellamente de blanco" },
-  { tiempo: 111.01, fin: 114.72, texto: "Esparciré esos colores desvanecientes junto a ti" },
-  { tiempo: 114.72, fin: 118.54, texto: "Hay muchos ángeles blancos por aquí este año" },
-  { tiempo: 118.54, fin: 122.24, texto: "Respira hondo y mira esas flores que se parecen a ti" },
-  { tiempo: 122.24, fin: 125.81, texto: "Por favor, siente el calor junto a mí (ah)" },
-  { tiempo: 125.81, fin: 129.45, texto: "Por favor, abrázame con tus amables y frías manos" },
-  { tiempo: 129.45, fin: 133.48, texto: "Seguiré protegiéndote" },
-  { tiempo: 133.48, fin: 136.53, texto: "Por siempre, contigo, dejaré que la blanca nieve caiga sobre mí" },
-  { tiempo: 136.53, fin: 140.16, texto: "¿Viste la nieve? Como tus ojos" },
-  { tiempo: 140.16, fin: 143.95, texto: "¿Crees en Papá Noel? Contigo, traeré un tierno" },
-  { tiempo: 143.95, fin: 146.29, texto: "regalo" },
-  { tiempo: 146.29, fin: 151.72, texto: "Cada vez que la temporada venga, fría como la punta de tu nariz" },
-  { tiempo: 151.72, fin: 155.06, texto: "Me enamoro, solo estoy sintiendo" },
-  { tiempo: 155.06, fin: 159.07, texto: "Por favor, quédate a mi lado, seguiré tu ritmo" },
-  { tiempo: 159.07, fin: 162.55, texto: "Y cantaré esta canción" },
-  { tiempo: 162.55, fin: 166.26, texto: "(Me haces querer ser un mejor hombre)" },
-  { tiempo: 166.26, fin: 172.81, texto: "El mundo entero está lleno de flores blancas" },
-  { tiempo: 172.81, fin: 180.97, texto: "Haciendo que nuestra atmósfera sea aún más profunda (hey, hey)" },
-  { tiempo: 180.97, fin: 187.43, texto: "Bajo la luz de la farola" },
-  { tiempo: 187.43, fin: 194.88, texto: "Deseo que se caigan flores en tu triste sonrisa (sí, eh)" },
-  { tiempo: 194.88, fin: 199.00, texto: "<3" }
-];
-const audio = document.getElementById("reproductor-snow");
+
+      // ==========================================
+      // NIEVE SNOW FLOWER
+      // ==========================================
+
+      const canvas = document.getElementById("nieve-snow");
+      const ctx = canvas.getContext("2d");
+
+      let copos = [];
+
+      function ajustarNieve() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        copos = [];
+
+        const cantidad = Math.floor(
+          canvas.width * canvas.height / 6500
+        );
+
+        for (let i = 0; i < cantidad; i++) {
+
+          let x;
+
+          // Más nieve por los lados y menos en el centro
+          if (Math.random() < 0.82) {
+
+            x = Math.random() < 0.5
+              ? Math.random() * canvas.width * 0.35
+              : canvas.width * 0.65 +
+                Math.random() * canvas.width * 0.35;
+
+          } else {
+
+            x = canvas.width * 0.35 +
+                Math.random() * canvas.width * 0.30;
+
+          }
+
+          copos.push({
+            x: x,
+            y: Math.random() * canvas.height,
+            radio: Math.random() * 2 + 0.7,
+            velocidad: Math.random() * 1.2 + 0.5,
+            movimiento: Math.random() * 0.6 - 0.3,
+            opacidad: Math.random() * 0.5 + 0.3
+          });
+
+        }
+      }
+
+      function dibujarNieve() {
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        copos.forEach(copo => {
+
+          ctx.beginPath();
+
+          ctx.arc(
+            copo.x,
+            copo.y,
+            copo.radio,
+            0,
+            Math.PI * 2
+          );
+
+          ctx.fillStyle = `rgba(255,255,255,${copo.opacidad})`;
+          ctx.fill();
+
+          // Caída de la nieve
+          copo.y += copo.velocidad;
+          copo.x += copo.movimiento;
+
+          // Cuando llega abajo vuelve arriba
+          if (copo.y > canvas.height) {
+            copo.y = -5;
+          }
+
+          // Mantener los copos dentro de la pantalla
+          if (copo.x > canvas.width) {
+            copo.x = 0;
+          }
+
+          if (copo.x < 0) {
+            copo.x = canvas.width;
+          }
+
+        });
+
+        requestAnimationFrame(dibujarNieve);
+      }
+
+      ajustarNieve();
+      dibujarNieve();
+
+      window.addEventListener("resize", ajustarNieve);
+
+
+      // ==========================================
+      // LETRAS SINCRONIZADAS
+      // ==========================================
+
+      const cues = [
+        { tiempo: 14.82, fin: 21.20, texto: "Oye, nieve, vienes hoy" },
+        { tiempo: 24.87, fin: 29.79, texto: "¿Cómo debo prepararme? Estoy listo para darte la bienvenida, sí (sí)" },
+        { tiempo: 29.79, fin: 35.80, texto: "Gris, cayendo en la pantalla vacía" },
+        { tiempo: 35.80, fin: 44.11, texto: "Puedes cubrirla, te daré el mundo (te lo daré a ti)" },
+        { tiempo: 44.11, fin: 51.32, texto: "En esta fría estación, el hecho de que estés aquí es un evento especial" },
+        { tiempo: 51.32, fin: 59.32, texto: "Mis colores azul y gris se van a derretir con tu calor (o-o-oh)" },
+        { tiempo: 59.32, fin: 66.60, texto: "Navidad sin ti simplemente no sería Navidad" },
+        { tiempo: 66.60, fin: 73.89, texto: "Muérdagos brillantes arriba de nosotros, solo somos tú y yo (Te amo)" },
+        { tiempo: 73.89, fin: 80.46, texto: "El mundo entero está lleno de flores blancas" },
+        { tiempo: 80.46, fin: 88.66, texto: "Haciendo nuestro tiempo aún más especial (eh, eh)" },
+        { tiempo: 88.66, fin: 95.04, texto: "En estos tiempos estáticos" },
+        { tiempo: 95.04, fin: 104.02, texto: "Deseo que se caigan flores en tu triste sonrisa (eh, eh)" },
+        { tiempo: 104.02, fin: 106.77, texto: "(Ladies and gentlemen, Peakboy)" },
+        { tiempo: 106.77, fin: 111.01, texto: "Sí, cuando el mundo se pinte bellamente de blanco" },
+        { tiempo: 111.01, fin: 114.72, texto: "Esparciré esos colores desvanecientes junto a ti" },
+        { tiempo: 114.72, fin: 118.54, texto: "Hay muchos ángeles blancos por aquí este año" },
+        { tiempo: 118.54, fin: 122.24, texto: "Respira hondo y mira esas flores que se parecen a ti" },
+        { tiempo: 122.24, fin: 125.81, texto: "Por favor, siente el calor junto a mí (ah)" },
+        { tiempo: 125.81, fin: 129.45, texto: "Por favor, abrázame con tus amables y frías manos" },
+        { tiempo: 129.45, fin: 133.48, texto: "Seguiré protegiéndote" },
+        { tiempo: 133.48, fin: 136.53, texto: "Por siempre, contigo, dejaré que la blanca nieve caiga sobre mí" },
+        { tiempo: 136.53, fin: 140.16, texto: "¿Viste la nieve? Como tus ojos" },
+        { tiempo: 140.16, fin: 143.95, texto: "¿Crees en Papá Noel? Contigo, traeré un tierno" },
+        { tiempo: 143.95, fin: 146.29, texto: "regalo" },
+        { tiempo: 146.29, fin: 151.72, texto: "Cada vez que la temporada venga, fría como la punta de tu nariz" },
+        { tiempo: 151.72, fin: 155.06, texto: "Me enamoro, solo estoy sintiendo" },
+        { tiempo: 155.06, fin: 159.07, texto: "Por favor, quédate a mi lado, seguiré tu ritmo" },
+        { tiempo: 159.07, fin: 162.55, texto: "Y cantaré esta canción" },
+        { tiempo: 162.55, fin: 166.26, texto: "(Me haces querer ser un mejor hombre)" },
+        { tiempo: 166.26, fin: 172.81, texto: "El mundo entero está lleno de flores blancas" },
+        { tiempo: 172.81, fin: 180.97, texto: "Haciendo que nuestra atmósfera sea aún más profunda (hey, hey)" },
+        { tiempo: 180.97, fin: 187.43, texto: "Bajo la luz de la farola" },
+        { tiempo: 187.43, fin: 194.88, texto: "Deseo que se caigan flores en tu triste sonrisa (sí, eh)" },
+        { tiempo: 194.88, fin: 199.00, texto: "<3" }
+      ];
+
+      const audio = document.getElementById("reproductor-snow");
       const versoEl = document.getElementById("verso-actual");
+
       if (!audio || !versoEl) return;
 
       function actualizarVerso() {
         const t = audio.currentTime || 0;
-        const actual = cues.find((c) => t >= c.tiempo && t < c.fin);
+
+        const actual = cues.find(
+          (c) => t >= c.tiempo && t < c.fin
+        );
+
         versoEl.textContent = actual ? actual.texto : "";
       }
 
       audio.addEventListener("timeupdate", actualizarVerso);
       audio.addEventListener("seeked", actualizarVerso);
+
       audio.addEventListener("pause", () => {
         if (!audio.ended) actualizarVerso();
       });
+
       audio.addEventListener("ended", () => {
         versoEl.textContent = "";
       });
+
     });
   </script>
+
 </body>
 </html>

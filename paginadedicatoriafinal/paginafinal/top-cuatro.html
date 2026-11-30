@@ -32,7 +32,7 @@
       overflow: hidden;
     }
 
-    /* IMAGEN DE FONDO SIN OSCURECER */
+    /* IMAGEN SIN TONO OSCURO */
     .foto-snow-flower {
       width: 100%;
       height: 100%;
@@ -51,7 +51,7 @@
       pointer-events: none;
     }
 
-    /* LETRA */
+    /* LETRAS */
     .verso-flotante-limpio {
       position: absolute;
       top: clamp(24px, 7vh, 72px);
@@ -83,6 +83,11 @@
       background: rgba(10, 14, 24, 0.65);
       backdrop-filter: blur(6px);
       z-index: 3;
+
+      transition:
+        opacity 0.6s ease,
+        transform 0.6s ease,
+        visibility 0.6s ease;
     }
 
     /* BOTÓN VOLVER */
@@ -102,12 +107,25 @@
       font-weight: 600;
       line-height: 1.2;
       backdrop-filter: blur(6px);
-      transition: background 0.2s ease, transform 0.2s ease;
+
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        opacity 0.6s ease,
+        visibility 0.6s ease;
     }
 
     .boton-volver-interno:hover {
       background: rgba(25, 34, 54, 0.9);
       transform: translateY(-1px);
+    }
+
+    /* OCULTAR CONTROLES CUANDO SUENA LA CANCIÓN */
+    .oculto-musica {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(12px);
     }
 
     /* CELULAR */
@@ -148,7 +166,11 @@
     <canvas class="nieve-snow-flower" id="nieve-snow"></canvas>
 
     <!-- LETRAS -->
-    <p id="verso-actual" class="verso-flotante-limpio" aria-live="polite"></p>
+    <p
+      id="verso-actual"
+      class="verso-flotante-limpio"
+      aria-live="polite"
+    ></p>
 
     <!-- AUDIO -->
     <audio
@@ -159,10 +181,11 @@
       src="../audios/Snow%20Flower%20(feat.%20Peakboy)%20by%20V.mp3"
     ></audio>
 
-    <!-- VOLVER -->
-    <a href="paginafinaldedicatoria.html" class="boton-volver-interno">
-      Volver
-    </a>
+    <!-- BOTÓN VOLVER -->
+    <a
+      href="paginafinaldedicatoria.html"
+      class="boton-volver-interno"
+    >Volver</a>
 
   </main>
 
@@ -186,16 +209,18 @@
 
         copos = [];
 
+        // Más cantidad de nieve
         const cantidad = Math.floor(
-          canvas.width * canvas.height / 6500
+          canvas.width * canvas.height / 4500
         );
 
         for (let i = 0; i < cantidad; i++) {
 
           let x;
 
-          // Más nieve por los lados y menos en el centro
-          if (Math.random() < 0.82) {
+          // 85% de nieve por los lados
+          // 15% de nieve por el centro
+          if (Math.random() < 0.85) {
 
             x = Math.random() < 0.5
               ? Math.random() * canvas.width * 0.35
@@ -212,12 +237,19 @@
           copos.push({
             x: x,
             y: Math.random() * canvas.height,
-            radio: Math.random() * 2 + 0.7,
-            velocidad: Math.random() * 1.2 + 0.5,
-            movimiento: Math.random() * 0.6 - 0.3,
-            opacidad: Math.random() * 0.5 + 0.3
-          });
 
+            // Copos un poco más grandes
+            radio: Math.random() * 2.8 + 1,
+
+            // Velocidad de caída
+            velocidad: Math.random() * 1.8 + 0.8,
+
+            // Movimiento lateral
+            movimiento: Math.random() * 0.8 - 0.4,
+
+            // Más visibles y blancos
+            opacidad: Math.random() * 0.6 + 0.4
+          });
         }
       }
 
@@ -240,16 +272,16 @@
           ctx.fillStyle = `rgba(255,255,255,${copo.opacidad})`;
           ctx.fill();
 
-          // Caída de la nieve
+          // Caída de nieve
           copo.y += copo.velocidad;
           copo.x += copo.movimiento;
 
-          // Cuando llega abajo vuelve arriba
+          // Si llega abajo vuelve arriba
           if (copo.y > canvas.height) {
             copo.y = -5;
           }
 
-          // Mantener los copos dentro de la pantalla
+          // Mantener nieve dentro de pantalla
           if (copo.x > canvas.width) {
             copo.x = 0;
           }
@@ -275,13 +307,14 @@
 
       const cues = [
         { tiempo: 14.82, fin: 21.20, texto: "Oye, nieve, vienes hoy" },
-        { tiempo: 24.87, fin: 29.79, texto: "¿Cómo debo prepararme? Estoy listo para darte la bienvenida, sí (sí)" },
+        { tiempo: 23.87, fin: 29.79, texto: "¿Cómo debo prepararme? Estoy listo para darte la bienvenida, sí (sí)" },
         { tiempo: 29.79, fin: 35.80, texto: "Gris, cayendo en la pantalla vacía" },
         { tiempo: 35.80, fin: 44.11, texto: "Puedes cubrirla, te daré el mundo (te lo daré a ti)" },
         { tiempo: 44.11, fin: 51.32, texto: "En esta fría estación, el hecho de que estés aquí es un evento especial" },
         { tiempo: 51.32, fin: 59.32, texto: "Mis colores azul y gris se van a derretir con tu calor (o-o-oh)" },
         { tiempo: 59.32, fin: 66.60, texto: "Navidad sin ti simplemente no sería Navidad" },
-        { tiempo: 66.60, fin: 73.89, texto: "Muérdagos brillantes arriba de nosotros, solo somos tú y yo (Te amo)" },
+        { tiempo: 66.60, fin: 70.89, texto: "Muérdagos brillantes arriba de nosotros, solo somos tú y yo (Te amo)" },
+        { tiempo: 71.60, fin: 73.89, texto: "Te amo<3<3<3<3" },
         { tiempo: 73.89, fin: 80.46, texto: "El mundo entero está lleno de flores blancas" },
         { tiempo: 80.46, fin: 88.66, texto: "Haciendo nuestro tiempo aún más especial (eh, eh)" },
         { tiempo: 88.66, fin: 95.04, texto: "En estos tiempos estáticos" },
@@ -310,12 +343,58 @@
         { tiempo: 194.88, fin: 199.00, texto: "<3" }
       ];
 
+
+      // ==========================================
+      // REPRODUCTOR Y CONTROLES
+      // ==========================================
+
       const audio = document.getElementById("reproductor-snow");
       const versoEl = document.getElementById("verso-actual");
+      const botonVolver = document.querySelector(".boton-volver-interno");
 
-      if (!audio || !versoEl) return;
+      if (!audio || !versoEl || !botonVolver) return;
+
+
+      // ==========================================
+      // OCULTAR CONTROLES AL REPRODUCIR
+      // ==========================================
+
+      audio.addEventListener("play", () => {
+        audio.classList.add("oculto-musica");
+        botonVolver.classList.add("oculto-musica");
+      });
+
+
+      // ==========================================
+      // MOSTRAR CONTROLES AL PAUSAR
+      // ==========================================
+
+      audio.addEventListener("pause", () => {
+        if (!audio.ended) {
+          audio.classList.remove("oculto-musica");
+          botonVolver.classList.remove("oculto-musica");
+          actualizarVerso();
+        }
+      });
+
+
+      // ==========================================
+      // MOSTRAR CONTROLES AL TERMINAR
+      // ==========================================
+
+      audio.addEventListener("ended", () => {
+        audio.classList.remove("oculto-musica");
+        botonVolver.classList.remove("oculto-musica");
+        versoEl.textContent = "";
+      });
+
+
+      // ==========================================
+      // ACTUALIZAR LETRAS
+      // ==========================================
 
       function actualizarVerso() {
+
         const t = audio.currentTime || 0;
 
         const actual = cues.find(
@@ -327,14 +406,6 @@
 
       audio.addEventListener("timeupdate", actualizarVerso);
       audio.addEventListener("seeked", actualizarVerso);
-
-      audio.addEventListener("pause", () => {
-        if (!audio.ended) actualizarVerso();
-      });
-
-      audio.addEventListener("ended", () => {
-        versoEl.textContent = "";
-      });
 
     });
   </script>

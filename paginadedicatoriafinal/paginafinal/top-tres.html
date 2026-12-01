@@ -1,0 +1,596 @@
+﻿
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top 3 — Mujer de Rizos</title>
+
+  <link rel="stylesheet" href="../../styles-css/global.css" />
+  <link rel="stylesheet" href="../../styles-css/musica.css" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      background: #050608;
+      color: white;
+      overflow: hidden;
+    }
+
+    /* ESCENA */
+    .escena-rizos {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: #071329;
+    }
+
+    /* FONDO */
+    .foto-rizos {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* BRILLO DIVIDIDO AZUL Y DORADO */
+    .luz-rizos {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+
+      background:
+        radial-gradient(
+          ellipse at 82% 48%,
+          rgba(255, 215, 75, 0.28),
+          rgba(255, 170, 25, 0.12) 25%,
+          transparent 53%
+        ),
+        radial-gradient(
+          ellipse at 18% 45%,
+          rgba(65, 140, 255, 0.15),
+          transparent 55%
+        );
+
+      animation: brillo-rizos 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes brillo-rizos {
+      from {
+        opacity: 0.65;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* EFECTOS */
+    .efectos-rizos {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* LETRAS */
+    .verso-rizos {
+      position: absolute;
+      top: clamp(24px, 7vh, 72px);
+      left: clamp(18px, 5vw, 64px);
+
+      max-width: min(460px, 86vw);
+      margin: 0;
+      padding: 0;
+
+      background: none;
+      border: none;
+      box-shadow: none;
+
+      color: white;
+      font-size: clamp(1rem, 2vw, 1.55rem);
+      font-weight: 700;
+      line-height: 1.3;
+
+      text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.9),
+        0 0 8px rgba(255, 255, 255, 0.2);
+
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* REPRODUCTOR */
+    .reproductor-rizos {
+      position: absolute;
+      left: clamp(16px, 4vw, 44px);
+      bottom: clamp(16px, 3.5vh, 32px);
+
+      width: min(440px, calc(100vw - 145px));
+      max-width: calc(100vw - 140px);
+      height: 40px;
+
+      border-radius: 999px;
+      background: rgba(10, 14, 24, 0.65);
+      backdrop-filter: blur(6px);
+
+      z-index: 4;
+
+      transition:
+        opacity 0.6s ease,
+        transform 0.6s ease,
+        visibility 0.6s ease;
+    }
+
+    /* BOTÓN VOLVER */
+    .boton-volver-rizos {
+      position: absolute;
+      right: clamp(16px, 4vw, 44px);
+      bottom: clamp(16px, 3.5vh, 32px);
+
+      z-index: 4;
+
+      margin: 0;
+      padding: 9px 18px;
+
+      border-radius: 999px;
+      background: rgba(10, 14, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+
+      color: white;
+      text-decoration: none;
+
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.2;
+
+      backdrop-filter: blur(6px);
+
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        opacity 0.6s ease,
+        visibility 0.6s ease;
+    }
+
+    .boton-volver-rizos:hover {
+      background: rgba(25, 34, 54, 0.9);
+      transform: translateY(-1px);
+    }
+
+    /* OCULTAR CONTROLES */
+    .oculto-rizos {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(12px);
+    }
+
+    /* MOSTRAR CONTROLES */
+    .controles-rizos {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      transform: translateY(0) !important;
+    }
+
+    /* CELULAR */
+    @media (max-width: 640px) {
+      .reproductor-rizos {
+        left: 12px;
+        bottom: 64px;
+        width: calc(100vw - 24px);
+        max-width: calc(100vw - 24px);
+      }
+
+      .boton-volver-rizos {
+        right: 12px;
+        bottom: 14px;
+      }
+
+      .verso-rizos {
+        top: 20px;
+        left: 14px;
+        max-width: calc(100vw - 28px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="escena-rizos">
+
+    <!-- FONDO -->
+    <img
+      class="foto-rizos"
+      src="../fondos/mujer%20de%20rizos%20top.png"
+      alt="Noche estrellada"
+    />
+
+    <!-- LUZ AZUL Y DORADA -->
+    <div class="luz-rizos"></div>
+
+    <!-- ESTRELLAS Y CHISPAS -->
+    <canvas
+      class="efectos-rizos"
+      id="efectos-rizos"
+    ></canvas>
+
+    <!-- LETRAS -->
+    <p
+      id="verso-actual"
+      class="verso-rizos"
+      aria-live="polite"
+    ></p>
+
+    <!-- AUDIO -->
+    <audio
+      id="reproductor-rizos"
+      class="reproductor-rizos"
+      controls
+      preload="metadata"
+      src="../audios/Mujer%20de%20Rizos.mp3"
+    ></audio>
+
+    <!-- BOTÓN VOLVER -->
+    <a
+      href="paginafinaldedicatoria.html"
+      class="boton-volver-rizos"
+    >Volver</a>
+
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      // ==========================================
+      // ESTRELLAS AZULES Y CHISPAS DORADAS
+      // ==========================================
+
+      const canvas = document.getElementById("efectos-rizos");
+      const ctx = canvas.getContext("2d");
+
+      let estrellas = [];
+      let chispas = [];
+
+      function ajustarCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        estrellas = [];
+        chispas = [];
+
+        // ESTRELLAS EN LA MITAD AZUL
+        const cantidadEstrellas = 90;
+
+        for (let i = 0; i < cantidadEstrellas; i++) {
+          estrellas.push({
+            x: Math.random() * canvas.width * 0.5,
+            y: Math.random() * canvas.height,
+            radio: Math.random() * 1.8 + 0.5,
+            brillo: Math.random(),
+            velocidadBrillo: Math.random() * 0.025 + 0.008
+          });
+        }
+
+        // CHISPAS EN LA MITAD AMARILLA
+        const cantidadChispas = 45;
+
+        for (let i = 0; i < cantidadChispas; i++) {
+          chispas.push({
+            x: canvas.width * 0.5 + Math.random() * canvas.width * 0.5,
+            y: Math.random() * canvas.height,
+            radio: Math.random() * 2.5 + 0.8,
+            velocidadY: Math.random() * -1.2 - 0.3,
+            velocidadX: Math.random() * 0.8 - 0.4,
+            opacidad: Math.random() * 0.7 + 0.3,
+            vida: Math.random() * 100
+          });
+        }
+      }
+
+      // ESTRELLAS AZULES
+      function dibujarEstrellas() {
+
+        estrellas.forEach(estrella => {
+
+          estrella.brillo += estrella.velocidadBrillo;
+
+          const opacidad =
+            0.35 + Math.abs(Math.sin(estrella.brillo)) * 0.65;
+
+          ctx.beginPath();
+
+          ctx.arc(
+            estrella.x,
+            estrella.y,
+            estrella.radio,
+            0,
+            Math.PI * 2
+          );
+
+          ctx.fillStyle = `rgba(200,225,255,${opacidad})`;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = "rgba(100,170,255,0.9)";
+          ctx.fill();
+
+          // DESTELLO EN ALGUNAS ESTRELLAS
+          if (estrella.radio > 1.8 && opacidad > 0.85) {
+
+            ctx.beginPath();
+
+            ctx.moveTo(estrella.x - 4, estrella.y);
+            ctx.lineTo(estrella.x + 4, estrella.y);
+            ctx.moveTo(estrella.x, estrella.y - 4);
+            ctx.lineTo(estrella.x, estrella.y + 4);
+
+            ctx.strokeStyle = `rgba(180,220,255,${opacidad})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        });
+      }
+
+      // CHISPAS DORADAS QUE SUBEN
+      function dibujarChispas() {
+
+        chispas.forEach(chispa => {
+
+          chispa.y += chispa.velocidadY;
+          chispa.x += chispa.velocidadX;
+          chispa.vida++;
+
+          ctx.beginPath();
+
+          ctx.arc(
+            chispa.x,
+            chispa.y,
+            chispa.radio,
+            0,
+            Math.PI * 2
+          );
+
+          ctx.fillStyle =
+            `rgba(255,210,75,${chispa.opacidad})`;
+
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = "rgba(255,180,30,1)";
+          ctx.fill();
+
+          // REGENERAR CHISPAS
+          if (
+            chispa.y < -10 ||
+            chispa.vida > 180
+          ) {
+            chispa.x =
+              canvas.width * 0.5 +
+              Math.random() * canvas.width * 0.5;
+
+            chispa.y = canvas.height + 10;
+
+            chispa.vida = 0;
+            chispa.radio = Math.random() * 2.5 + 0.8;
+            chispa.velocidadY = Math.random() * -1.2 - 0.3;
+            chispa.velocidadX = Math.random() * 0.8 - 0.4;
+            chispa.opacidad = Math.random() * 0.7 + 0.3;
+          }
+        });
+      }
+
+      // ANIMACIÓN
+      function animarEfectos() {
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        ctx.shadowBlur = 0;
+
+        dibujarEstrellas();
+        dibujarChispas();
+
+        ctx.shadowBlur = 0;
+
+        requestAnimationFrame(animarEfectos);
+      }
+
+      ajustarCanvas();
+      animarEfectos();
+
+      window.addEventListener("resize", ajustarCanvas);
+
+
+      // ==========================================
+      // LETRAS SINCRONIZADAS
+      // ==========================================
+
+      const cues = [
+        { tiempo: 21.00, fin: 27.00, texto: "Rizos de amor" },
+        { tiempo: 27.00, fin: 31.00, texto: "Que me atrapan lentamente" },
+        { tiempo: 31.00, fin: 37.00, texto: "Te doy mi amor" },
+        { tiempo: 37.00, fin: 43.00, texto: "Porque sé que no me mientes" },
+
+        { tiempo: 43.00, fin: 48.00, texto: "Enredado estoy" },
+        { tiempo: 48.00, fin: 55.00, texto: "En esos espirales que me hacen suspirar" },
+        { tiempo: 55.00, fin: 59.00, texto: "Mi musa eres tú" },
+        { tiempo: 59.00, fin: 64.00, texto: "Mujer de rizos" },
+
+        { tiempo: 64.00, fin: 70.00, texto: "Tus ojos de miel" },
+        { tiempo: 70.00, fin: 75.00, texto: "Que dan ganas de mirarlos" },
+        { tiempo: 75.00, fin: 81.00, texto: "Tus labios también" },
+        { tiempo: 81.00, fin: 86.00, texto: "Tan bonitos con encantos" },
+
+        { tiempo: 86.00, fin: 90.00, texto: "Pero" },
+        { tiempo: 90.00, fin: 98.00, texto: "Lo que más me gusta de ti" },
+        { tiempo: 98.00, fin: 110.00, texto: "Son esos rizos que me hacen querer vivir" },
+
+        { tiempo: 110.00, fin: 114.00, texto: "Tu pelo" },
+        { tiempo: 114.00, fin: 120.00, texto: "Es como una estrella en un mar de cristal" },
+        { tiempo: 120.00, fin: 125.00, texto: "Cada curva" },
+        { tiempo: 125.00, fin: 132.00, texto: "Es un sueño sin fin" },
+
+        { tiempo: 132.00, fin: 138.00, texto: "Tu pelo" },
+        { tiempo: 138.00, fin: 144.00, texto: "Es como una estrella en un mar de cristal" },
+        { tiempo: 144.00, fin: 149.00, texto: "Cada curva" },
+        { tiempo: 149.00, fin: 173.00, texto: "Es un sueño sin fin" },
+
+        { tiempo: 173.00, fin: 179.00, texto: "Ricitos de amor" },
+        { tiempo: 179.00, fin: 185.00, texto: "Ricitos de cariño" },
+        { tiempo: 185.00, fin: 191.00, texto: "Ricitos de amor" },
+        { tiempo: 191.00, fin: 196.00, texto: "Que me hacen sentir como un niño" },
+
+        { tiempo: 196.00, fin: 202.00, texto: "Ricitos de amor" },
+        { tiempo: 202.00, fin: 207.00, texto: "Donde quiero vivir" },
+        { tiempo: 207.00, fin: 213.00, texto: "Así de enredado estoy yo" },
+        { tiempo: 213.00, fin: 220.00, texto: "Como tus rizos" }
+      ];
+
+
+      // ==========================================
+      // REPRODUCTOR Y CONTROLES
+      // ==========================================
+
+      const audio = document.getElementById("reproductor-rizos");
+      const versoEl = document.getElementById("verso-actual");
+      const botonVolver = document.querySelector(".boton-volver-rizos");
+      const escena = document.querySelector(".escena-rizos");
+
+      if (!audio || !versoEl || !botonVolver || !escena) return;
+
+      let temporizadorControles;
+
+
+      // ==========================================
+      // OCULTAR CONTROLES
+      // ==========================================
+
+      function ocultarControles() {
+
+        audio.classList.remove("controles-rizos");
+        botonVolver.classList.remove("controles-rizos");
+
+        audio.classList.add("oculto-rizos");
+        botonVolver.classList.add("oculto-rizos");
+      }
+
+
+      // ==========================================
+      // MOSTRAR CONTROLES
+      // ==========================================
+
+      function mostrarControles() {
+
+        audio.classList.remove("oculto-rizos");
+        botonVolver.classList.remove("oculto-rizos");
+
+        audio.classList.add("controles-rizos");
+        botonVolver.classList.add("controles-rizos");
+
+        clearTimeout(temporizadorControles);
+
+        if (!audio.paused) {
+          temporizadorControles = setTimeout(() => {
+            ocultarControles();
+          }, 4000);
+        }
+      }
+
+
+      // ==========================================
+      // OCULTAR AL REPRODUCIR
+      // ==========================================
+
+      audio.addEventListener("play", () => {
+        clearTimeout(temporizadorControles);
+        ocultarControles();
+      });
+
+
+      // ==========================================
+      // MOSTRAR AL PAUSAR
+      // ==========================================
+
+      audio.addEventListener("pause", () => {
+
+        if (!audio.ended) {
+
+          clearTimeout(temporizadorControles);
+
+          audio.classList.remove("oculto-rizos");
+          botonVolver.classList.remove("oculto-rizos");
+
+          audio.classList.remove("controles-rizos");
+          botonVolver.classList.remove("controles-rizos");
+
+          actualizarVerso();
+        }
+      });
+
+
+      // ==========================================
+      // AL TERMINAR LA CANCIÓN
+      // ==========================================
+
+      audio.addEventListener("ended", () => {
+
+        clearTimeout(temporizadorControles);
+
+        audio.classList.remove("oculto-rizos");
+        botonVolver.classList.remove("oculto-rizos");
+
+        audio.classList.remove("controles-rizos");
+        botonVolver.classList.remove("controles-rizos");
+
+        versoEl.textContent = "";
+      });
+
+
+      // ==========================================
+      // TOCAR LA PANTALLA
+      // ==========================================
+
+      escena.addEventListener("click", () => {
+
+        if (!audio.paused) {
+          mostrarControles();
+        }
+
+      });
+
+
+      // ==========================================
+      // ACTUALIZAR LETRAS
+      // ==========================================
+
+      function actualizarVerso() {
+
+        const t = audio.currentTime || 0;
+
+        const actual = cues.find(
+          (c) => t >= c.tiempo && t < c.fin
+        );
+
+        versoEl.textContent = actual ? actual.texto : "";
+      }
+
+      audio.addEventListener("timeupdate", actualizarVerso);
+      audio.addEventListener("seeked", actualizarVerso);
+
+    });
+  </script>
+
+</body>
+</html>

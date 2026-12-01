@@ -1,4 +1,4 @@
-﻿```html
+﻿
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -15,46 +15,47 @@
     }
 
     html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 100dvh;
+      overflow: hidden !important;
+      background: #050608;
+      color: white;
+    }
+
+    /* ESCENA PRINCIPAL */
+    .escena-laufey {
+      position: fixed;
+      inset: 0;
+      width: 100vw !important;
+      height: 100dvh !important;
       margin: 0;
       padding: 0;
-      width: 100%;
-      height: 100%;
-      min-height: 100dvh;
+      overflow: hidden;
       background: #050608;
-      color: #ffffff;
-      font-family: inherit;
-      overflow: hidden;
     }
 
-    /* ESCENA */
-    .escena-i-wish-you-love {
-      position: relative;
-      width: 100vw;
-      height: 100dvh;
-      overflow: hidden;
-    }
-
-    /* FONDO LAUFEY */
-    .foto-i-wish-you-love {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-
-    /* NIEVE */
-    .nieve-i-wish-you-love {
+    /* FONDO CENTRADO */
+    .foto-laufey {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      object-fit: cover;
+      object-position: center center;
+      border: none;
+      outline: none;
+      z-index: 0;
     }
 
     /* LETRAS */
-    .verso-i-wish-you-love {
+    .verso-laufey {
       position: absolute;
       top: clamp(24px, 7vh, 72px);
       left: clamp(18px, 5vw, 64px);
@@ -74,13 +75,15 @@
     }
 
     /* REPRODUCTOR */
-    .reproductor-i-wish-you-love {
+    .reproductor-laufey {
       position: absolute;
       left: clamp(16px, 4vw, 44px);
       bottom: clamp(16px, 3.5vh, 32px);
       width: min(440px, calc(100vw - 145px));
       max-width: calc(100vw - 140px);
       height: 40px;
+      margin: 0;
+      padding: 0;
       border-radius: 999px;
       background: rgba(10, 14, 24, 0.65);
       backdrop-filter: blur(6px);
@@ -93,7 +96,7 @@
     }
 
     /* BOTÓN VOLVER */
-    .boton-volver-i-wish-you-love {
+    .boton-volver-laufey {
       position: absolute;
       right: clamp(16px, 4vw, 44px);
       bottom: clamp(16px, 3.5vh, 32px);
@@ -117,16 +120,16 @@
         visibility 0.6s ease;
     }
 
-    .boton-volver-i-wish-you-love:hover {
+    .boton-volver-laufey:hover {
       background: rgba(25, 34, 54, 0.9);
       transform: translateY(-1px);
     }
 
     /* OCULTAR CONTROLES */
     .oculto-musica {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
       transform: translateY(12px);
     }
 
@@ -141,19 +144,23 @@
     /* CELULAR */
     @media (max-width: 640px) {
 
-      .reproductor-i-wish-you-love {
+      .foto-laufey {
+        object-position: center center;
+      }
+
+      .reproductor-laufey {
         left: 12px;
         bottom: 64px;
         width: calc(100vw - 24px);
         max-width: calc(100vw - 24px);
       }
 
-      .boton-volver-i-wish-you-love {
+      .boton-volver-laufey {
         right: 12px;
         bottom: 14px;
       }
 
-      .verso-i-wish-you-love {
+      .verso-laufey {
         top: 20px;
         left: 14px;
         max-width: calc(100vw - 28px);
@@ -164,32 +171,26 @@
 
 <body>
 
-  <main class="escena-i-wish-you-love">
+  <main class="escena-laufey">
 
-    <!-- FONDO LAUFEY -->
+    <!-- FONDO DE LAUFEY -->
     <img
-      class="foto-i-wish-you-love"
+      class="foto-laufey"
       src="../fondos/laufey%20fondo.png"
-      alt="Fondo de Laufey - I Wish You Love"
+      alt="Laufey - I Wish You Love"
     />
-
-    <!-- NIEVE ANIMADA -->
-    <canvas
-      class="nieve-i-wish-you-love"
-      id="nieve-i-wish-you-love"
-    ></canvas>
 
     <!-- LETRAS -->
     <p
       id="verso-actual"
-      class="verso-i-wish-you-love"
+      class="verso-laufey"
       aria-live="polite"
     ></p>
 
     <!-- AUDIO -->
     <audio
-      id="reproductor-i-wish-you-love"
-      class="reproductor-i-wish-you-love"
+      id="reproductor-laufey"
+      class="reproductor-laufey"
       controls
       preload="metadata"
       src="../audios/Laufey%20-%20I%20Wish%20You%20Love%20(Official%20Audio).mp3"
@@ -198,7 +199,7 @@
     <!-- BOTÓN VOLVER -->
     <a
       href="paginafinaldedicatoria.html"
-      class="boton-volver-i-wish-you-love"
+      class="boton-volver-laufey"
     >Volver</a>
 
   </main>
@@ -207,114 +208,6 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-
-      // ==========================================
-      // NIEVE LAUFEY
-      // ==========================================
-
-      const canvas = document.getElementById("nieve-i-wish-you-love");
-      const ctx = canvas.getContext("2d");
-
-      let copos = [];
-
-      function ajustarNieve() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        copos = [];
-
-        // Cantidad de nieve
-        const cantidad = Math.floor(
-          canvas.width * canvas.height / 4500
-        );
-
-        for (let i = 0; i < cantidad; i++) {
-
-          let x;
-
-          // Más nieve por los lados
-          // Menos nieve por el centro
-          if (Math.random() < 0.88) {
-
-            x = Math.random() < 0.5
-              ? Math.random() * canvas.width * 0.38
-              : canvas.width * 0.62 +
-                Math.random() * canvas.width * 0.38;
-
-          } else {
-
-            // Pocos copos por el centro
-            x = canvas.width * 0.38 +
-                Math.random() * canvas.width * 0.24;
-
-          }
-
-          copos.push({
-            x: x,
-            y: Math.random() * canvas.height,
-
-            // Tamaño de los copos
-            radio: Math.random() * 2.8 + 1,
-
-            // Velocidad de caída
-            velocidad: Math.random() * 1.8 + 0.8,
-
-            // Movimiento lateral
-            movimiento: Math.random() * 0.8 - 0.4,
-
-            // Opacidad
-            opacidad: Math.random() * 0.6 + 0.4
-          });
-        }
-      }
-
-      function dibujarNieve() {
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        copos.forEach(copo => {
-
-          ctx.beginPath();
-
-          ctx.arc(
-            copo.x,
-            copo.y,
-            copo.radio,
-            0,
-            Math.PI * 2
-          );
-
-          ctx.fillStyle = `rgba(255,255,255,${copo.opacidad})`;
-          ctx.fill();
-
-          // Caída de nieve
-          copo.y += copo.velocidad;
-          copo.x += copo.movimiento;
-
-          // Si llega abajo vuelve arriba
-          if (copo.y > canvas.height) {
-            copo.y = -5;
-          }
-
-          // Mantener nieve dentro de pantalla
-          if (copo.x > canvas.width) {
-            copo.x = 0;
-          }
-
-          if (copo.x < 0) {
-            copo.x = canvas.width;
-          }
-
-        });
-
-        requestAnimationFrame(dibujarNieve);
-      }
-
-      ajustarNieve();
-      dibujarNieve();
-
-      window.addEventListener("resize", ajustarNieve);
-
 
       // ==========================================
       // LETRAS SINCRONIZADAS
@@ -381,10 +274,10 @@
       // REPRODUCTOR Y CONTROLES
       // ==========================================
 
-      const audio = document.getElementById("reproductor-i-wish-you-love");
+      const audio = document.getElementById("reproductor-laufey");
       const versoEl = document.getElementById("verso-actual");
-      const botonVolver = document.querySelector(".boton-volver-i-wish-you-love");
-      const escena = document.querySelector(".escena-i-wish-you-love");
+      const botonVolver = document.querySelector(".boton-volver-laufey");
+      const escena = document.querySelector(".escena-laufey");
 
       if (!audio || !versoEl || !botonVolver || !escena) return;
 
@@ -412,7 +305,7 @@
 
         clearTimeout(temporizadorControles);
 
-        // Si la canción está sonando, ocultar después de 4 segundos
+        // Ocultar nuevamente después de 4 segundos
         if (!audio.paused) {
           temporizadorControles = setTimeout(() => {
             ocultarControles();
@@ -422,7 +315,7 @@
 
 
       // ==========================================
-      // OCULTAR CONTROLES AL REPRODUCIR
+      // OCULTAR AL REPRODUCIR
       // ==========================================
 
       audio.addEventListener("play", () => {
@@ -432,7 +325,7 @@
 
 
       // ==========================================
-      // MOSTRAR CONTROLES AL PAUSAR
+      // MOSTRAR AL PAUSAR
       // ==========================================
 
       audio.addEventListener("pause", () => {
@@ -451,7 +344,7 @@
 
 
       // ==========================================
-      // MOSTRAR CONTROLES AL TERMINAR
+      // MOSTRAR AL TERMINAR LA CANCIÓN
       // ==========================================
 
       audio.addEventListener("ended", () => {
@@ -473,7 +366,7 @@
 
       escena.addEventListener("click", () => {
 
-        // Solo mostrar si la canción está reproduciéndose
+        // Solo mostrar mientras la canción esté sonando
         if (!audio.paused) {
           mostrarControles();
         }
@@ -504,4 +397,3 @@
 
 </body>
 </html>
-```

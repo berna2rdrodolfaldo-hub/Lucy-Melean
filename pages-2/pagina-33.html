@@ -3,23 +3,329 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mujer de Rizos</title>
-  <link rel="stylesheet" href="../styles-css/global.css" />
-  <link rel="stylesheet" href="../styles-css/musica.css" />
+  <title>Top 3 — Rauw Alejandro & Pharrell Williams - Committed</title>
+  <link rel="stylesheet" href="../../styles-css/global.css" />
+  <link rel="stylesheet" href="../../styles-css/musica.css" />
+  <style id="estilo-top-tres-recuadro">
+*, *::before, *::after { box-sizing: border-box; }
+    html, body, body.top-tres-oscuro {
+      margin: 0;
+      min-height: 100vh;
+      background: #050608 !important;
+      background-color: #050608 !important;
+      background-image: none !important;
+      color: #ffffff !important;
+      overflow-x: hidden;
+    }
+    body.top-tres-oscuro::before,
+    body.top-tres-oscuro::after,
+    .escenario-top-tres::before,
+    .escenario-top-tres::after {
+      display: none !important;
+      content: none !important;
+      background: transparent !important;
+    }
+    .escenario-top-tres {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+      display: grid;
+      grid-template-columns: minmax(290px, 390px) minmax(320px, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .panel-izquierdo-top {
+      background: #0e1118;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .recuadro-foto-top {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #141822;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .recuadro-foto-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    .badge-top-tres {
+      display: inline-block;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e6ebf5;
+    }
+    .titulo-top-tres {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      line-height: 1.2;
+      color: #ffffff;
+    }
+    #reproductor-detalle {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .acciones-top-tres {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .panel-letra-completa {
+      background: #0e1118;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      height: min(82vh, 720px);
+    }
+    .cabecera-letra {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .cabecera-letra h2 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .estado-letra {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.58);
+    }
+    .contenedor-versos {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 6px 40px;
+      scroll-behavior: smooth;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+    }
+    .verso-linea {
+      margin: 0;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: clamp(1rem, 1.85vw, 1.26rem);
+      font-weight: 600;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+    }
+    .verso-linea:hover {
+      color: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .verso-linea.pasado {
+      color: rgba(255, 255, 255, 0.58);
+    }
+    .verso-linea.activo {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateX(4px);
+    }
+    @media (max-width: 840px) {
+      .escenario-top-tres {
+        grid-template-columns: 1fr;
+        padding-top: 18px;
+      }
+      .recuadro-foto-top {
+        max-width: 300px;
+        margin: 0 auto;
+      }
+      .panel-letra-completa {
+        height: 62vh;
+      }
+    }
+  </style>
 </head>
-<body>
-  <main class="detalle-cancion">
-    <div class="recuadro-imagen-cancion">
-      <img id="imagen-cancion" src="../fondo-2/Mujer de Rizos-portada.png" alt="Portada y letra de la canción" />
-    </div>
+<body class="top-tres-oscuro">
+  <main class="escenario-top-tres">
+    <section class="panel-izquierdo-top">
+      <div class="recuadro-foto-top">
+        <img id="imagen-cancion" src="../fondos-2/Committed.png" alt="Rauw Alejandro & Pharrell Williams - Committed" />
+      </div>
+      <span class="badge-top-tres">Top 3</span>
+      <h1 id="titulo-cancion" class="titulo-top-tres">Rauw Alejandro &amp; Pharrell Williams - Committed</h1>
+      <audio id="reproductor-detalle" controls preload="metadata" src="../audios/Rauw%20Alejandro%20%26%20Pharrell%20Williams%20-%20Committed%20(Lyric%20Video).mp3"></audio>
+      <div class="acciones-top-tres">
+        <a href="paginamusica-2.html" class="boton">Volver </a>
+        <a href="../../pages-3/paginamusica-3.html" class="boton">Ir a música 3</a>
+      </div>
+    </section>
 
-    <div class="panel-reproductor-cancion">
-      <h1 id="titulo-cancion">Mujer de Rizos</h1>
-      <audio id="reproductor-detalle" controls preload="metadata" src="../audio-2/Mujer de Rizos.mp3"></audio>
-      <a href="paginamusica-2.html" class="boton">Volver a música</a>
-    </div>
+    <section class="panel-letra-completa" aria-label="Letra sincronizada">
+      <div class="cabecera-letra">
+        <h2>Letra en vivo</h2>
+        <span id="estado-letra" class="estado-letra">Reproduce para seguir</span>
+      </div>
+      <div id="contenedor-versos" class="contenedor-versos"></div>
+    </section>
   </main>
 
-  <script src="../musica.js"></script>
+  <script src="../../musica.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {const cues = [
+  { tiempo: 3.43,   texto: "I'm committed to hitting that booty consistent, right, regular" },
+  { tiempo: 7.52,   texto: "I'm committed to living up to that good shit they can't tell you" },
+  { tiempo: 9.93,   texto: "(Is that great?)" },
+  { tiempo: 10.91,  texto: "I'm committed to turnin' you out of the shit you keep beggin' for" },
+  { tiempo: 15.34,  texto: "I'm committed to sneakin' you in, fuckin' sharin' my calendar" },
+  { tiempo: 18.08,  texto: "(Is that great?; Ra-Rauw)" },
+  { tiempo: 19.30,  texto: "Tú me pone' a pensar, ma (Ma)" },
+  { tiempo: 21.28,  texto: "Si me debo amarrar, yeah (Uh-wuh)" },
+  { tiempo: 23.08,  texto: "No me puedo aguantar, no (Yih-ih)" },
+  { tiempo: 24.95,  texto: "Yo me dejo llevar, sí (Rra)" },
+  { tiempo: 26.54,  texto: "Dime qué pueda pasar (Hey)" },
+  { tiempo: 28.29,  texto: "Ninguno de los dos quiere terminar" },
+  { tiempo: 30.04,  texto: "Pues, volvemos a resetar (Hey)" },
+  { tiempo: 32.01,  texto: "En la cama nuestros cuerpos (Yah!)" },
+  { tiempo: 34.99,  texto: "Descubiertos hacen sentido (Uh-wuh)" },
+  { tiempo: 38.55,  texto: "Los siete días a la semana yo te pienso (Yih)" },
+  { tiempo: 43.02,  texto: "Y hace mucho no me ha ocurrido (Mami)" },
+  { tiempo: 46.72,  texto: "Hey, esto que siento (Yah!)" },
+  { tiempo: 50.64,  texto: "I'm committed to hitting that booty consistent, right, regular" },
+  { tiempo: 54.38,  texto: "I'm committed to living up to that good shit they can't tell you" },
+  { tiempo: 57.44,  texto: "(Is that great?)" },
+  { tiempo: 58.08,  texto: "I'm committed to turning you out of the shit you keep beggin' for" },
+  { tiempo: 62.44,  texto: "I'm committed to sneakin' you in, fuckin' sharin' my calendar" },
+  { tiempo: 64.94,  texto: "(Is that great?)" },
+  { tiempo: 66.19,  texto: "I'm committed to keepin' in silence what you say ain't sharable" },
+  { tiempo: 70.10,  texto: "I'm committed to bracing myself knowing what we are heading for" },
+  { tiempo: 72.65,  texto: "(Is that great?)" },
+  { tiempo: 73.74,  texto: "I'm committed to taking your offer, who cares what you said it for" },
+  { tiempo: 77.71,  texto: "I'm committed to breaking this shit down when you're not exceeding" },
+  { tiempo: 80.43,  texto: "(Is that great?)" },
+  { tiempo: 81.66,  texto: "Baby, yo me quiero comprometer contigo" },
+  { tiempo: 84.15,  texto: "Lo voy a intentar" },
+  { tiempo: 86.65,  texto: "No sé si pueda, ja, ¡agua!" },
+  { tiempo: 90.10,  texto: "Ni pa'llá voy a mirar" },
+  { tiempo: 92.96,  texto: "Chacho" },
+  { tiempo: 94.10,  texto: "Échate pa'cá mami que yo quiero (Hey)" },
+  { tiempo: 97.29,  texto: "Comerte toda (báilalo), comerte toda (como las gatas)" },
+  { tiempo: 100.46, texto: "Comerte toda (báilalo), comerte toda (como la calle)" },
+  { tiempo: 104.68, texto: "Is that great?" },
+  { tiempo: 105.27, texto: "Comerte toda (Eh-eh), comerte toda (Eh)" },
+  { tiempo: 108.92, texto: "Comerte toda" },
+  { tiempo: 111.62, texto: "Nuestros cuerpos (Yah!)" },
+  { tiempo: 113.67, texto: "Descubiertos hacen sentido (Uh-wuh)" },
+  { tiempo: 117.66, texto: "Los siete días a la semana yo te pienso (Yih)" },
+  { tiempo: 121.44, texto: "Y hace mucho no me ha ocurrido (Mami)" },
+  { tiempo: 125.36, texto: "Hey, esto que siento (Yah!)" },
+  { tiempo: 127.81, texto: "Is that great?" },
+  { tiempo: 129.06, texto: "(I'm committed to hitting that booty, that-that botty)" },
+  { tiempo: 132.88, texto: "(I'm committed to hitting, to hitting, to hitting that booty)" },
+  { tiempo: 136.16, texto: "Is that great?" },
+  { tiempo: 136.85, texto: "(I'm committed to hitting that booty, that-that botty)" },
+  { tiempo: 140.63, texto: "(I'm committed to hitting, to hitting, to hitting that booty)" },
+  { tiempo: 143.84, texto: "Is that great?" },
+  { tiempo: 145.30, texto: "(Los siete días a la semana yo te)" },
+  { tiempo: 149.19, texto: "(Los siete días a la semana)" },
+  { tiempo: 151.54, texto: "Is that great?" },
+  { tiempo: 151.92, texto: "<3" }
+];
+const audio = document.getElementById("reproductor-detalle");
+      const contenedor = document.getElementById("contenedor-versos");
+      const estado = document.getElementById("estado-letra");
+
+      if (!audio || !contenedor || !cues.length) return;
+
+      const elementos = cues.map((item, idx) => {
+        const p = document.createElement("p");
+        p.className = "verso-linea";
+        p.textContent = item.texto;
+        p.addEventListener("click", () => {
+          audio.currentTime = item.tiempo;
+          audio.play().catch(() => {});
+          sincronizar();
+        });
+        contenedor.appendChild(p);
+        return p;
+      });
+
+      let ultimoActivo = -1;
+
+      function sincronizar() {
+        const actual = audio.currentTime || 0;
+        let idxActivo = -1;
+
+        for (let i = 0; i < cues.length; i++) {
+          if (actual >= cues[i].tiempo) {
+            idxActivo = i;
+          } else {
+            break;
+          }
+        }
+
+        elementos.forEach((el, i) => {
+          el.classList.remove("activo", "pasado");
+          if (idxActivo === -1) return;
+          if (i === idxActivo) {
+            el.classList.add("activo");
+          } else if (i < idxActivo) {
+            el.classList.add("pasado");
+          }
+        });
+
+        if (idxActivo !== -1 && idxActivo !== ultimoActivo) {
+          ultimoActivo = idxActivo;
+          elementos[idxActivo]?.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (estado) {
+            estado.textContent = `Línea ${idxActivo + 1} / ${elementos.length}`;
+          }
+        } else if (idxActivo === -1 && ultimoActivo !== -1) {
+          ultimoActivo = -1;
+          if (estado) estado.textContent = "Intro instrumental...";
+        }
+      }
+
+      audio.addEventListener("timeupdate", sincronizar);
+      audio.addEventListener("seeked", sincronizar);
+      audio.addEventListener("play", () => {
+        if (estado && (audio.currentTime || 0) < cues[0].tiempo) {
+          estado.textContent = "Intro instrumental...";
+        }
+        sincronizar();
+      });
+      audio.addEventListener("pause", () => {
+        if (estado && !audio.ended) estado.textContent = "Pausado";
+      });
+      audio.addEventListener("ended", () => {
+        if (estado) estado.textContent = "Terminó";
+      });
+    });
+  </script>
 </body>
 </html>

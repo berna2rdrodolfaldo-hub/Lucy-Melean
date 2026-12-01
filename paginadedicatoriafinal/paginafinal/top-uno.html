@@ -1,5 +1,4 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -22,14 +21,14 @@
       width: 100%;
       height: 100%;
       min-height: 100dvh;
-      background: #06130e;
+      background: #1b3b30;
       color: white;
       font-family: inherit;
       overflow: hidden;
     }
 
     /* =========================================
-       ESCENA PRINCIPAL
+       ESCENA PRINCIPAL (FONDO VERDE)
     ========================================= */
 
     .escena-hombres-g {
@@ -37,18 +36,7 @@
       width: 100vw;
       height: 100dvh;
       overflow: hidden;
-      background: #09251a;
-    }
-
-    /* FONDO */
-    .fondo-hombres-g {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
+      background: radial-gradient(circle at 65% 50%, #23493c 0%, #163027 100%);
     }
 
     /* =========================================
@@ -57,7 +45,6 @@
 
     .verso-hombres-g {
       position: absolute;
-
       top: 50%;
       left: clamp(24px, 8vw, 120px);
       transform: translateY(-50%);
@@ -76,47 +63,40 @@
       line-height: 1.5;
 
       text-shadow:
-        0 2px 5px rgba(0, 0, 0, 0.9),
-        0 0 12px rgba(0, 0, 0, 0.5);
+        0 2px 6px rgba(0, 0, 0, 0.75),
+        0 0 14px rgba(0, 0, 0, 0.35);
 
       z-index: 4;
       pointer-events: none;
-
       transition: opacity 0.4s ease;
     }
 
     /* =========================================
-       VINILO + PORTADA
+       VINILO (IZQUIERDA) + PORTADA (DERECHA)
     ========================================= */
 
     .vinilo-contenedor {
       position: absolute;
-
       top: 50%;
-      left: 66%;
-
+      left: 68%;
       transform: translate(-50%, -50%);
 
-      width: 360px;
+      width: 390px;
       height: 360px;
 
       display: flex;
       align-items: center;
       justify-content: center;
-
       z-index: 2;
     }
 
-    /* DISCO DE VINILO */
+    /* DISCO DE VINILO SALIENDO POR LA IZQUIERDA */
     .disco-vinilo {
       position: absolute;
-
-      width: 320px;
-      height: 320px;
-
+      width: 330px;
+      height: 330px;
       border-radius: 50%;
-
-      right: -55px;
+      left: -35px;
 
       background:
         repeating-radial-gradient(
@@ -129,25 +109,20 @@
         );
 
       border: 2px solid #080808;
-
       box-shadow:
-        0 8px 30px rgba(0, 0, 0, 0.65),
+        -8px 8px 30px rgba(0, 0, 0, 0.65),
         inset 0 0 25px rgba(255, 255, 255, 0.06);
 
       z-index: 1;
-
       transform: rotate(0deg);
     }
 
     /* BRILLO DEL VINILO */
     .disco-vinilo::before {
       content: "";
-
       position: absolute;
       inset: 0;
-
       border-radius: 50%;
-
       background:
         conic-gradient(
           from 20deg,
@@ -159,22 +134,17 @@
           rgba(255, 255, 255, 0.08),
           transparent
         );
-
       pointer-events: none;
     }
 
     /* ETIQUETA CENTRAL */
     .disco-centro {
       position: absolute;
-
-      width: 86px;
-      height: 86px;
-
+      width: 96px;
+      height: 96px;
       top: 50%;
       left: 50%;
-
       transform: translate(-50%, -50%);
-
       border-radius: 50%;
 
       background:
@@ -187,7 +157,6 @@
         );
 
       border: 2px solid #17120a;
-
       display: flex;
       align-items: center;
       justify-content: center;
@@ -196,35 +165,27 @@
     /* AGUJERO CENTRAL */
     .disco-centro::after {
       content: "";
-
-      width: 9px;
-      height: 9px;
-
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-
       background: #050505;
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    /* PORTADA POR DELANTE */
+    /* PORTADA DEL ÁLBUM DELANTE A LA DERECHA */
     .portada-hombres-g {
       position: absolute;
-
-      left: 0;
+      right: 0;
       top: 50%;
-
       transform: translateY(-50%);
 
-      width: 240px;
-      height: 240px;
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
 
-      background-size: cover;
-      background-position: center center;
-
-      border-radius: 5px;
-
-      box-shadow:
-        0 8px 30px rgba(0, 0, 0, 0.55);
+      border-radius: 6px;
+      border: 2px solid rgba(213, 177, 107, 0.45);
+      box-shadow: -10px 12px 35px rgba(0, 0, 0, 0.65);
 
       z-index: 2;
     }
@@ -234,13 +195,8 @@
     ========================================= */
 
     @keyframes girarVinilo {
-      from {
-        transform: rotate(0deg);
-      }
-
-      to {
-        transform: rotate(360deg);
-      }
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .disco-vinilo.girando {
@@ -253,20 +209,16 @@
 
     .reproductor-hombres-g {
       position: absolute;
-
       left: clamp(16px, 4vw, 44px);
       bottom: clamp(16px, 3.5vh, 32px);
 
       width: min(440px, calc(100vw - 145px));
       max-width: calc(100vw - 140px);
-
       height: 40px;
 
       border-radius: 999px;
-
       background: rgba(10, 14, 24, 0.70);
       backdrop-filter: blur(6px);
-
       z-index: 5;
 
       transition:
@@ -281,15 +233,12 @@
 
     .boton-volver-hombres-g {
       position: absolute;
-
       right: clamp(16px, 4vw, 44px);
       bottom: clamp(16px, 3.5vh, 32px);
-
       z-index: 5;
 
       margin: 0;
       padding: 9px 18px;
-
       border-radius: 999px;
 
       background: rgba(10, 14, 24, 0.72);
@@ -297,13 +246,11 @@
 
       color: #ffffff;
       text-decoration: none;
-
       font-size: 0.9rem;
       font-weight: 600;
       line-height: 1.2;
 
       backdrop-filter: blur(6px);
-
       transition:
         background 0.2s ease,
         transform 0.2s ease,
@@ -317,7 +264,7 @@
     }
 
     /* =========================================
-       OCULTAR CONTROLES
+       OCULTAR / MOSTRAR CONTROLES
     ========================================= */
 
     .oculto-musica {
@@ -327,7 +274,6 @@
       transform: translateY(12px);
     }
 
-    /* MOSTRAR CONTROLES */
     .controles-mostrados {
       opacity: 1 !important;
       visibility: visible !important;
@@ -339,31 +285,25 @@
        CELULAR
     ========================================= */
 
-    @media (max-width: 640px) {
-
+    @media (max-width: 768px) {
       .verso-hombres-g {
-        top: 27%;
+        top: 22%;
         left: 20px;
-
         transform: none;
-
         width: calc(100vw - 40px);
-        max-width: 400px;
-
-        font-size: clamp(1rem, 4vw, 1.4rem);
+        max-width: 420px;
+        font-size: clamp(1.05rem, 4.2vw, 1.4rem);
       }
 
       .vinilo-contenedor {
         top: 60%;
-        left: 54%;
-
+        left: 52%;
         transform: translate(-50%, -50%) scale(0.72);
       }
 
       .reproductor-hombres-g {
         left: 12px;
         bottom: 64px;
-
         width: calc(100vw - 24px);
         max-width: calc(100vw - 24px);
       }
@@ -376,23 +316,15 @@
 
     @media (max-width: 380px) {
       .vinilo-contenedor {
-        transform: translate(-50%, -50%) scale(0.62);
+        transform: translate(-50%, -50%) scale(0.60);
       }
     }
-
   </style>
 </head>
 
 <body>
 
   <main class="escena-hombres-g">
-
-    <!-- FONDO -->
-    <img
-      class="fondo-hombres-g"
-      src="../fondos/Te%20Quiero%20-%20Hombres%20G%20-%20fondo.jpg"
-      alt="Fondo Hombres G"
-    />
 
     <!-- LETRAS -->
     <p
@@ -403,19 +335,17 @@
 
     <!-- VINILO Y PORTADA -->
     <div class="vinilo-contenedor">
-
-      <!-- DISCO DETRÁS -->
+      <!-- DISCO DETRÁS (IZQUIERDA) -->
       <div class="disco-vinilo" id="disco-vinilo">
         <div class="disco-centro"></div>
       </div>
 
-      <!-- PORTADA DEL ÁLBUM DELANTE -->
+      <!-- PORTADA DEL ÁLBUM DELANTE (DERECHA) -->
       <img
         class="portada-hombres-g"
-        src="../fondos/hombres%20g%20imagen.jpg"
+        src="../fondos/Hombres%20G%20-%20Te%20quiero.png"
         alt="Portada Hombres G"
       />
-
     </div>
 
     <!-- AUDIO -->
@@ -437,11 +367,6 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-
-      // ==========================================
-      // LETRAS SINCRONIZADAS
-      // ==========================================
-
       const cues = [
         { tiempo: 20,  texto: "No" },
         { tiempo: 22,  texto: "No, no me llores" },
@@ -481,10 +406,6 @@
         { tiempo: 209, texto: "(Te quiero <3)" }
       ];
 
-      // ==========================================
-      // ELEMENTOS
-      // ==========================================
-
       const audio = document.getElementById("reproductor");
       const versoEl = document.getElementById("verso-actual");
       const botonVolver = document.querySelector(".boton-volver-hombres-g");
@@ -493,98 +414,52 @@
 
       if (!audio || !versoEl || !botonVolver || !escena || !disco) return;
 
-      // ==========================================
-      // CONTROLES
-      // ==========================================
-
       let temporizadorControles;
 
       function ocultarControles() {
         audio.classList.remove("controles-mostrados");
         botonVolver.classList.remove("controles-mostrados");
-
         audio.classList.add("oculto-musica");
         botonVolver.classList.add("oculto-musica");
       }
 
       function mostrarControles() {
-      audio.classList.remove("oculto-musica");
-      botonVolver.classList.remove("oculto-musica");
+        audio.classList.remove("oculto-musica");
+        botonVolver.classList.remove("oculto-musica");
+        audio.classList.add("controles-mostrados");
+        botonVolver.classList.add("controles-mostrados");
 
-      audio.classList.add("controles-mostrados");
-      botonVolver.classList.add("controles-mostrados");
-
-      clearTimeout(temporizadorControles);
-
-      if (!audio.paused) {
-        temporizadorControles = setTimeout(() => {
-          ocultarControles();
-        }, 4000);
+        clearTimeout(temporizadorControles);
+        if (!audio.paused) {
+          temporizadorControles = setTimeout(() => {
+            ocultarControles();
+          }, 4000);
+        }
       }
-}
-
-      // ==========================================
-      // GIRAR VINILO
-      // ==========================================
 
       audio.addEventListener("play", () => {
         disco.classList.add("girando");
-      });
-
-      audio.addEventListener("pause", () => {
-        disco.classList.remove("girando");
-      });
-
-      audio.addEventListener("ended", () => {
-        disco.classList.remove("girando");
-      });
-
-      // ==========================================
-      // OCULTAR CONTROLES AL REPRODUCIR
-      // ==========================================
-
-      audio.addEventListener("play", () => {
         clearTimeout(temporizadorControles);
         ocultarControles();
       });
 
-      // ==========================================
-      // MOSTRAR CONTROLES AL PAUSAR
-      // ==========================================
-
       audio.addEventListener("pause", () => {
+        disco.classList.remove("girando");
         if (!audio.ended) {
           clearTimeout(temporizadorControles);
-
-          audio.classList.remove("oculto-musica");
-          botonVolver.classList.remove("oculto-musica");
-
-          audio.classList.remove("controles-mostrados");
-          botonVolver.classList.remove("controles-mostrados");
-
+          audio.classList.remove("oculto-musica", "controles-mostrados");
+          botonVolver.classList.remove("oculto-musica", "controles-mostrados");
           actualizarVerso();
         }
       });
 
-      // ==========================================
-      // MOSTRAR CONTROLES AL TERMINAR
-      // ==========================================
-
       audio.addEventListener("ended", () => {
+        disco.classList.remove("girando");
         clearTimeout(temporizadorControles);
-
-        audio.classList.remove("oculto-musica");
-        botonVolver.classList.remove("oculto-musica");
-
-        audio.classList.remove("controles-mostrados");
-        botonVolver.classList.remove("controles-mostrados");
-
+        audio.classList.remove("oculto-musica", "controles-mostrados");
+        botonVolver.classList.remove("oculto-musica", "controles-mostrados");
         versoEl.textContent = "";
       });
-
-      // ==========================================
-      // TOCAR LA PANTALLA
-      // ==========================================
 
       escena.addEventListener("click", () => {
         if (!audio.paused) {
@@ -592,13 +467,8 @@
         }
       });
 
-      // ==========================================
-      // ACTUALIZAR LETRAS
-      // ==========================================
-
       function actualizarVerso() {
         const t = audio.currentTime || 0;
-
         let actual = null;
 
         for (let i = 0; i < cues.length; i++) {
@@ -614,7 +484,6 @@
 
       audio.addEventListener("timeupdate", actualizarVerso);
       audio.addEventListener("seeked", actualizarVerso);
-
     });
   </script>
 

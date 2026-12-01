@@ -22,7 +22,10 @@ body {
     color: white;
 }
 
-/* FONDO */
+/* =========================
+   FONDO ORIGINAL
+========================= */
+
 .fondo {
     position: fixed;
     inset: 0;
@@ -34,97 +37,237 @@ body {
     z-index: -2;
 }
 
-/* Oscurecimiento suave para que la letra se lea */
 .fondo::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        rgba(0, 0, 0, 0.12),
-        rgba(0, 0, 0, 0.25)
-    );
+    background: rgba(0, 0, 0, 0.18);
 }
 
-/* CONTENIDO PRINCIPAL */
+/* =========================
+   CONTENIDO
+========================= */
+
 .contenido {
     width: 100%;
     height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     position: relative;
 }
 
-/* LETRA */
+/* =========================
+   LETRA
+========================= */
+
 .letra {
     position: absolute;
-    left: 8%;
+    right: 7%;
     top: 50%;
     transform: translateY(-50%);
     width: 40%;
     max-width: 550px;
-    text-align: left;
-    font-size: clamp(22px, 3vw, 38px);
+
+    text-align: center;
+    font-size: clamp(22px, 2.7vw, 37px);
     font-weight: bold;
     line-height: 1.5;
+
     color: white;
+
     text-shadow:
         0 2px 6px rgba(0, 0, 0, 0.9),
         0 0 15px rgba(0, 0, 0, 0.5);
+
     z-index: 3;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.4s;
 }
 
-/* REPRODUCTOR */
+/* =========================
+   PORTADA / REPRODUCTOR
+========================= */
+
 .reproductor {
     position: absolute;
-    left: 50%;
+    left: 38%;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 310px;
-    padding: 20px;
-    border-radius: 18px;
-    background: rgba(25, 20, 20, 0.72);
-    backdrop-filter: blur(10px);
+
+    width: 300px;
+    padding: 15px;
+
+    border-radius: 20px;
+
+    background: rgba(25, 20, 20, 0.76);
+    backdrop-filter: blur(12px);
+
     border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.45),
+        0 0 20px rgba(255, 255, 255, 0.04);
+
     z-index: 5;
+
+    transition: opacity 0.5s, transform 0.4s;
 }
 
-/* NOMBRE DE LA CANCIÓN */
+/* PORTADA */
+
+.portada {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 13px;
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+.portada img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* OSCURECIMIENTO PARA EL BOTÓN */
+
+.portada::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.15);
+    transition: background 0.4s;
+}
+
+/* BOTÓN PLAY */
+
+.boton-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(20, 20, 20, 0.65);
+    color: white;
+
+    font-size: 29px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 3;
+
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+.boton-play:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* CUANDO LA CANCIÓN ESTÁ SONANDO */
+
+.reproductor.sonando .portada {
+    opacity: 0.78;
+}
+
+.reproductor.sonando .portada::after {
+    background: rgba(0, 0, 0, 0.28);
+}
+
+.reproductor.sonando .boton-play {
+    opacity: 0.65;
+}
+
+/* =========================
+   INFORMACIÓN DE CANCIÓN
+========================= */
+
 .titulo {
     text-align: center;
-    font-size: 22px;
-    margin-bottom: 6px;
-    letter-spacing: 1px;
+    font-size: 23px;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
 }
 
 .artista {
     text-align: center;
     color: #e4c9c9;
-    font-size: 14px;
-    margin-bottom: 16px;
+    font-size: 15px;
+    margin-bottom: 14px;
 }
 
-/* AUDIO */
-audio {
+/* BARRA DE PROGRESO */
+
+.progreso-contenedor {
     width: 100%;
-    height: 40px;
+    margin-top: 8px;
 }
 
-/* BOTÓN VOLVER */
+.progreso {
+    width: 100%;
+    height: 5px;
+    appearance: none;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    outline: none;
+}
+
+.progreso::-webkit-slider-thumb {
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    background: white;
+    border-radius: 50%;
+}
+
+.progreso::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+}
+
+.tiempos {
+    display: flex;
+    justify-content: space-between;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #ddd;
+    margin-top: 7px;
+}
+
+/* =========================
+   BOTÓN VOLVER
+========================= */
+
 .volver {
     position: fixed;
     bottom: 20px;
     right: 22px;
-    padding: 10px 20px;
-    background: rgba(20, 20, 20, 0.7);
+
+    padding: 10px 22px;
+
+    background: rgba(20, 20, 20, 0.75);
     color: white;
     text-decoration: none;
+
     border-radius: 30px;
     border: 1px solid rgba(255,255,255,0.2);
+
     font-family: Arial, sans-serif;
     font-size: 14px;
+
     z-index: 10;
     transition: 0.3s;
 }
@@ -134,68 +277,119 @@ audio {
     transform: scale(1.05);
 }
 
-/* CELULAR */
+/* =========================
+   CELULAR
+========================= */
+
 @media (max-width: 768px) {
 
     .fondo {
         background-size: cover;
 
-        /* ENCUADRA EL LADO IZQUIERDO */
-        background-position: left center;
+        /* ENCUADRE HACIA LAS DOS PERSONAS */
+        background-position: 12% center;
 
         transform: none;
     }
 
     .contenido {
-        justify-content: center;
-        align-items: center;
+        width: 100%;
+        height: 100dvh;
     }
 
-    /* La letra en la zona izquierda */
+    /* LETRA EN LA ZONA SUPERIOR/CENTRAL */
+
     .letra {
-        top: 18%;
-        left: 7%;
-        transform: none;
-        width: 86%;
+        top: 28%;
+        left: 50%;
+        right: auto;
+        transform: translate(-50%, -50%);
+
+        width: 90%;
         max-width: none;
+
         text-align: center;
         font-size: clamp(22px, 6vw, 32px);
-        line-height: 1.45;
+        line-height: 1.4;
     }
 
-    /* Música en medio de la imagen */
+    /* PORTADA MÁS ABAJO */
+
     .reproductor {
         left: 50%;
-        top: 50%;
+        top: 65%;
         transform: translate(-50%, -50%);
-        width: min(85%, 310px);
-        padding: 16px;
+
+        width: min(66%, 280px);
+        padding: 12px;
     }
 
     .titulo {
-        font-size: 20px;
+        font-size: 21px;
+        margin-top: 12px;
     }
 
+    .artista {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .boton-play {
+        width: 65px;
+        height: 65px;
+        font-size: 27px;
+    }
+
+    /* VOLVER MÁS ABAJO */
+
     .volver {
-        bottom: 14px;
-        right: 14px;
+        bottom: 18px;
+        right: 50%;
+        transform: translateX(50%);
+        padding: 10px 25px;
+    }
+
+    .volver:hover {
+        transform: translateX(50%) scale(1.05);
     }
 }
 
 /* CELULARES PEQUEÑOS */
+
 @media (max-width: 400px) {
 
     .fondo {
-        background-position: 15% center;
+        background-position: 10% center;
     }
 
     .letra {
-        font-size: 23px;
-        top: 15%;
+        top: 26%;
+        font-size: 22px;
     }
 
     .reproductor {
-        width: 88%;
+        width: 72%;
+        top: 65%;
+    }
+}
+
+/* CELULARES MUY ALTOS O PANTALLAS CORTAS */
+
+@media (max-height: 700px) and (max-width: 768px) {
+
+    .letra {
+        top: 23%;
+        font-size: 20px;
+    }
+
+    .reproductor {
+        top: 62%;
+        width: min(58%, 235px);
+    }
+
+    .boton-play {
+        width: 58px;
+        height: 58px;
     }
 }
 </style>
@@ -207,39 +401,71 @@ audio {
 
 <div class="contenido">
 
-    <!-- LETRA DE LA CANCIÓN -->
+    <!-- LETRA -->
     <div class="letra" id="letra">
-        <span id="texto"> </span>
+        <span id="texto"></span>
     </div>
 
-    <!-- REPRODUCTOR -->
-    <div class="reproductor">
+    <!-- PORTADA Y REPRODUCTOR -->
+    <div class="reproductor" id="reproductor">
+
+        <div class="portada">
+
+            <img src="../fondos/JOSE JOSE.png" alt="Portada Amor para los dos">
+
+            <button class="boton-play" id="botonPlay" aria-label="Reproducir">
+                ▶
+            </button>
+
+        </div>
+
         <div class="titulo">Amor para los dos</div>
         <div class="artista">José José</div>
 
-        <audio id="audio" controls>
-            <source src="../audios/José José - Amor para los Dos (Cover Audio).mp3" type="audio/mpeg">
-            Tu navegador no soporta audio.
-        </audio>
+        <!-- BARRA PARA AVANZAR O RETROCEDER -->
+        <div class="progreso-contenedor">
+
+            <input
+                type="range"
+                class="progreso"
+                id="progreso"
+                min="0"
+                max="100"
+                value="0"
+            >
+
+            <div class="tiempos">
+                <span id="tiempoActual">0:00</span>
+                <span id="duracion">0:00</span>
+            </div>
+
+        </div>
+
     </div>
 
 </div>
 
+<!-- AUDIO -->
+<audio id="audio">
+    <source src="../audios/José José - Amor para los Dos (Cover Audio).mp3" type="audio/mpeg">
+</audio>
+
+<!-- VOLVER -->
 <a href="paginalnaldedicatoria.html" class="volver">Volver</a>
 
 <script>
 const cues = [
-    { tiempo: 29.31,  texto: "Fue una noche tibia" },
-    { tiempo: 33.53,  texto: "Cuando yo te conocí" },
-    { tiempo: 42.60,  texto: "Y desde aquel instante" },
-    { tiempo: 46.93,  texto: "Yo me enamoré de ti" },
-    { tiempo: 56.75,  texto: "Hiciste que brotara" },
-    { tiempo: 62.00,  texto: "En medio de mi corazón" },
-    { tiempo: 68.62,  texto: "Un gran amor" },
-    { tiempo: 75.02,  texto: "Para los dos" },
-    { tiempo: 82.75,  texto: "Estabas tan preciosa" },
-    { tiempo: 88.62,  texto: "Que no me atreví" },
-    { tiempo: 95.76,  texto: "A contemplar tu linda cara" },
+    { tiempo: 29.31, texto: "Fue una noche tibia" },
+    { tiempo: 33.53, texto: "Cuando yo te conocí" },
+    { tiempo: 42.60, texto: "Y desde aquel instante" },
+    { tiempo: 46.93, texto: "Yo me enamoré de ti" },
+    { tiempo: 56.75, texto: "Hiciste que brotara" },
+    { tiempo: 62.00, texto: "En medio de mi corazón" },
+    { tiempo: 68.62, texto: "Un gran amor" },
+    { tiempo: 75.02, texto: "Para los dos" },
+    { tiempo: 82.75, texto: "Estabas tan preciosa" },
+    { tiempo: 88.62, texto: "Que no me atreví" },
+    { tiempo: 95.76, texto: "A contemplar tu linda cara" },
     { tiempo: 101.50, texto: "Y tu boca de rubí" },
     { tiempo: 110.59, texto: "Tus ojos que brillaban" },
     { tiempo: 116.65, texto: "Como la luna en el mar" },
@@ -262,30 +488,105 @@ const cues = [
 
 const audio = document.getElementById("audio");
 const texto = document.getElementById("texto");
+const botonPlay = document.getElementById("botonPlay");
+const reproductor = document.getElementById("reproductor");
+const progreso = document.getElementById("progreso");
+const tiempoActual = document.getElementById("tiempoActual");
+const duracion = document.getElementById("duracion");
+
+/* FORMATO MINUTOS:SEGUNDOS */
+
+function formatoTiempo(segundos) {
+    if (!Number.isFinite(segundos)) return "0:00";
+
+    const minutos = Math.floor(segundos / 60);
+    const seg = Math.floor(segundos % 60);
+
+    return minutos + ":" + String(seg).padStart(2, "0");
+}
+
+/* PLAY Y PAUSE */
+
+botonPlay.addEventListener("click", () => {
+
+    if (audio.paused) {
+        audio.play();
+    } else {
+        audio.pause();
+    }
+
+});
+
+/* CAMBIAR ASPECTO AL REPRODUCIR */
+
+audio.addEventListener("play", () => {
+    reproductor.classList.add("sonando");
+    botonPlay.innerHTML = "❚❚";
+});
+
+audio.addEventListener("pause", () => {
+    reproductor.classList.remove("sonando");
+    botonPlay.innerHTML = "▶";
+});
+
+audio.addEventListener("ended", () => {
+    botonPlay.innerHTML = "▶";
+    texto.textContent = "<3";
+});
+
+/* DURACIÓN */
+
+audio.addEventListener("loadedmetadata", () => {
+    duracion.textContent = formatoTiempo(audio.duration);
+    progreso.max = audio.duration;
+});
+
+/* PROGRESO */
+
+audio.addEventListener("timeupdate", () => {
+
+    progreso.value = audio.currentTime;
+    tiempoActual.textContent = formatoTiempo(audio.currentTime);
+
+    actualizarLetra();
+
+});
+
+/* ADELANTAR / RETROCEDER */
+
+progreso.addEventListener("input", () => {
+
+    audio.currentTime = Number(progreso.value);
+    tiempoActual.textContent = formatoTiempo(audio.currentTime);
+
+    actualizarLetra();
+
+});
+
+/* LETRA AUTOMÁTICA */
 
 function actualizarLetra() {
-    const tiempoActual = audio.currentTime;
 
+    const tiempo = audio.currentTime;
     let letraActual = "";
 
     for (let i = 0; i < cues.length; i++) {
-        if (tiempoActual >= cues[i].tiempo) {
+
+        if (tiempo >= cues[i].tiempo) {
             letraActual = cues[i].texto;
         } else {
             break;
         }
+
     }
 
     texto.textContent = letraActual;
 }
 
-audio.addEventListener("timeupdate", actualizarLetra);
+/* AL MOVER LA CANCIÓN */
 
 audio.addEventListener("seeked", actualizarLetra);
 
-audio.addEventListener("ended", () => {
-    texto.textContent = "<3";
-});
 </script>
 
 </body>

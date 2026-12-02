@@ -5,10 +5,135 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#05070e">
-  <title>Para Lu ✦</title>
+  <title>Luciana ✦</title>
 
   <link rel="stylesheet" href="./styles-css/global.css">
   <link rel="stylesheet" href="./styles-css/portada.css">
+
+  <style>
+    /* CIELO DE ESTRELLAS */
+    .campo-destellos {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .destello {
+      position: absolute;
+      display: block;
+      color: #fff4ce;
+      opacity: 0;
+      line-height: 1;
+      user-select: none;
+      animation: titilar var(--duracion) ease-in-out infinite;
+      animation-delay: var(--retraso);
+      will-change: opacity, transform, filter;
+    }
+
+    .destello.cruz {
+      text-shadow:
+        0 0 5px #fff,
+        0 0 12px #ffe9a6,
+        0 0 22px rgba(255, 218, 135, 0.9);
+    }
+
+    .destello.punto {
+      width: var(--tamano);
+      height: var(--tamano);
+      border-radius: 50%;
+      background: #fff7dc;
+      box-shadow:
+        0 0 5px #fff,
+        0 0 12px rgba(255, 225, 155, 0.9),
+        0 0 20px rgba(255, 220, 140, 0.5);
+    }
+
+    .destello.grande {
+      text-shadow:
+        0 0 5px #fff,
+        0 0 15px #ffe9a6,
+        0 0 30px #ffdf9a,
+        0 0 45px rgba(255, 210, 120, 0.8);
+    }
+
+    @keyframes titilar {
+      0%, 100% {
+        opacity: 0;
+        transform: scale(0.35) rotate(0deg);
+        filter: brightness(0.7);
+      }
+
+      25% {
+        opacity: var(--brillo);
+        transform: scale(1) rotate(35deg);
+        filter: brightness(1.2);
+      }
+
+      40% {
+        opacity: calc(var(--brillo) * 0.45);
+        transform: scale(0.75) rotate(60deg);
+      }
+
+      55% {
+        opacity: var(--brillo);
+        transform: scale(1.2) rotate(90deg);
+        filter: brightness(1.8);
+      }
+
+      75% {
+        opacity: calc(var(--brillo) * 0.25);
+        transform: scale(0.6) rotate(120deg);
+      }
+    }
+
+    /* Destellos más intensos y ocasionales */
+    .destello-especial {
+      animation-name: explosion-brillo;
+    }
+
+    @keyframes explosion-brillo {
+      0%, 100% {
+        opacity: 0;
+        transform: scale(0.2) rotate(0deg);
+      }
+
+      35% {
+        opacity: 0.95;
+        transform: scale(1.4) rotate(45deg);
+        filter: brightness(2);
+      }
+
+      50% {
+        opacity: 0.3;
+        transform: scale(0.8) rotate(90deg);
+      }
+
+      65% {
+        opacity: 0.85;
+        transform: scale(1.2) rotate(135deg);
+      }
+    }
+
+    /* Mantener las notas y el contenido delante de las estrellas */
+    .nota,
+    .contenido-final,
+    .encabezado,
+    .pie,
+    .indicador-scroll {
+      position: relative;
+      z-index: 3;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .destello {
+        animation-duration: 5s;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -19,32 +144,19 @@
     <div class="fondo-estrellado"></div>
     <div class="capa-oscura"></div>
 
-    <!-- BRILLOS -->
-    <div class="cielo-brillante">
-      <span class="estrella e1">✦</span>
-      <span class="estrella e2">✧</span>
-      <span class="estrella e3">✦</span>
-      <span class="estrella e4">✧</span>
-      <span class="estrella e5">✦</span>
-      <span class="estrella e6">✧</span>
-      <span class="estrella e7">✦</span>
-      <span class="estrella e8">✧</span>
-      <span class="estrella e9">✦</span>
-      <span class="estrella e10">✧</span>
-      <span class="estrella e11">✦</span>
-      <span class="estrella e12">✧</span>
-    </div>
+    <!-- CIELO CON DESTELLOS ANIMADOS -->
+    <div class="campo-destellos" id="campoDestellos" aria-hidden="true"></div>
 
     <!-- NOTA UNO -->
     <section class="nota nota-uno" id="notaUno">
-      <span class="numero-nota">NOTA 01</span>
+      <span class="numero-nota">01</span>
       <h2>Hay personas que llegan...</h2>
       <p>y sin darse cuenta, hacen que todo se sienta diferente.</p>
     </section>
 
     <!-- NOTA DOS -->
     <section class="nota nota-dos" id="notaDos">
-      <span class="numero-nota">NOTA 02</span>
+      <span class="numero-nota">02</span>
       <h2>Esta pequeña sorpresa...</h2>
       <p>es una forma de regalarte un poquito de todo lo que siento.</p>
     </section>
@@ -54,7 +166,7 @@
 
       <span class="subtitulo">✦ todo esto es lo que siento por ti ✦</span>
 
-      <h1>Lu<span>.</span></h1>
+      <h1>Lucy<span>.</span></h1>
 
       <div class="adorno">
         <span></span>
@@ -91,6 +203,51 @@
 
   <script>
     const portada = document.getElementById("portada");
+
+    // Crear estrellas distribuidas por toda la pantalla.
+    const campoDestellos = document.getElementById("campoDestellos");
+
+    const cantidadEstrellas = 95;
+
+    for (let i = 0; i < cantidadEstrellas; i++) {
+      const estrella = document.createElement("span");
+
+      const especial = Math.random() > 0.88;
+      const esPunto = Math.random() > 0.55;
+
+      estrella.classList.add("destello");
+
+      if (especial) {
+        estrella.classList.add("grande", "destello-especial");
+        estrella.textContent = "✦";
+      } else if (esPunto) {
+        estrella.classList.add("punto");
+      } else {
+        estrella.classList.add("cruz");
+        estrella.textContent = Math.random() > 0.5 ? "✦" : "✧";
+      }
+
+      const tamano = especial
+        ? Math.random() * 13 + 13
+        : Math.random() * 9 + 5;
+
+      const duracion = especial
+        ? Math.random() * 3 + 3
+        : Math.random() * 4 + 2;
+
+      const brillo = Math.random() * 0.65 + 0.25;
+      const retraso = Math.random() * -10;
+
+      estrella.style.left = Math.random() * 100 + "%";
+      estrella.style.top = Math.random() * 100 + "%";
+
+      estrella.style.setProperty("--tamano", tamano + "px");
+      estrella.style.setProperty("--duracion", duracion + "s");
+      estrella.style.setProperty("--retraso", retraso + "s");
+      estrella.style.setProperty("--brillo", brillo);
+
+      campoDestellos.appendChild(estrella);
+    }
 
     // Primera nota: aparece al entrar.
     setTimeout(() => {

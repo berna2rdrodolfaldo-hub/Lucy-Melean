@@ -19,7 +19,7 @@
     <div class="fondo-estrellado"></div>
     <div class="capa-oscura"></div>
 
-    <!-- CIELO DE ESTRELLAS -->
+    <!-- ESTRELLAS -->
     <div class="cielo-brillante" id="cieloBrillante"></div>
 
     <!-- NOTA UNO -->
@@ -76,11 +76,12 @@
 
   </main>
 
+  <!-- JAVASCRIPT DENTRO DEL HTML -->
   <script>
     const portada = document.getElementById("portada");
     const cielo = document.getElementById("cieloBrillante");
 
-    // Crear estrellas distribuidas por toda la pantalla.
+    // CREAR 75 ESTRELLAS
     const cantidadEstrellas = 75;
 
     for (let i = 0; i < cantidadEstrellas; i++) {
@@ -88,37 +89,35 @@
 
       estrella.classList.add("estrella");
 
-      // Posición aleatoria.
+      // Posición aleatoria por toda la pantalla.
       estrella.style.left = Math.random() * 100 + "%";
       estrella.style.top = Math.random() * 100 + "%";
 
-      // Tamaños diferentes.
+      // Diferentes tamaños.
       const tamano = Math.random() * 3 + 1;
+
       estrella.style.width = tamano + "px";
       estrella.style.height = tamano + "px";
 
-      // Cada estrella tiene su propio ritmo tranquilo.
-      const duracion = 7 + Math.random() * 6;
-      const retraso = Math.random() * 12;
-
-      estrella.style.setProperty("--duracion", duracion + "s");
-      estrella.style.setProperty("--retraso", "-" + retraso + "s");
+      // TODAS las estrellas tienen el mismo ritmo.
+      estrella.style.animationDuration = "4s";
+      estrella.style.animationDelay = "0s";
 
       cielo.appendChild(estrella);
     }
 
-    // Primera nota.
+    // PRIMERA NOTA
     setTimeout(() => {
       portada.classList.add("mostrar-nota-uno");
     }, 500);
 
-    // Desaparece la primera y aparece la segunda.
+    // DESAPARECE LA PRIMERA Y APARECE LA SEGUNDA
     setTimeout(() => {
       portada.classList.remove("mostrar-nota-uno");
       portada.classList.add("mostrar-nota-dos");
     }, 4800);
 
-    // Aparecen la Noche Estrellada y la portada final.
+    // APARECE LA NOCHE ESTRELLADA Y LA PORTADA FINAL
     setTimeout(() => {
       portada.classList.remove("mostrar-nota-dos");
       portada.classList.add("revelar-portada");

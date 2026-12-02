@@ -17,7 +17,7 @@ body {
   color: #f5f0e9;
 }
 
-/* PORTADA GENERAL */
+/* PORTADA */
 
 .portada {
   position: relative;
@@ -25,9 +25,11 @@ body {
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   background: #05070e;
 }
 
@@ -36,88 +38,103 @@ body {
 .fondo-estrellado {
   position: absolute;
   inset: 0;
+
   background-image: url("../fondo/noche estrellada lu.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+
   opacity: 0;
   transform: scale(1.04);
+
   transition:
     opacity 3s ease,
     transform 8s ease;
+
   z-index: 0;
 }
+
+/* CAPA OSCURA */
 
 .capa-oscura {
   position: absolute;
   inset: 0;
+
   background: rgba(3, 5, 13, 0.96);
+
   transition: background 4s ease;
+
   z-index: 1;
 }
 
-/* ESTRELLAS */
+/* CIELO DE ESTRELLAS */
 
 .cielo-brillante {
   position: absolute;
   inset: 0;
+
   overflow: hidden;
   pointer-events: none;
+
   z-index: 2;
+
   opacity: 0;
+
   transition: opacity 3s ease;
 }
+
+/* ESTRELLAS */
 
 .estrella {
   position: absolute;
   display: block;
+
   border-radius: 50%;
   background: #fffdf5;
-  opacity: 0;
-  box-shadow:
-    0 0 5px 1px rgba(255, 255, 255, 0.65),
-    0 0 13px 2px rgba(255, 245, 220, 0.35);
 
-  animation: brillo-estelar var(--duracion) ease-in-out
-    var(--retraso) infinite;
-  will-change: opacity, transform;
+  /* Nunca desaparecen completamente */
+  opacity: 0.70;
+
+  box-shadow:
+    0 0 5px 1px rgba(255, 255, 255, 0.55),
+    0 0 12px 2px rgba(255, 245, 220, 0.30);
+
+  /* 2 segundos bajando y 2 segundos subiendo */
+  animation: brillo-estelar 4s ease-in-out infinite;
+
+  will-change: opacity, filter;
 }
 
-/* BRILLO LENTO Y SUAVE */
+/* BRILLO TRANQUILO Y CONTINUO */
 
 @keyframes brillo-estelar {
+
+  /* Brillo normal */
   0% {
-    opacity: 0.12;
-    transform: scale(0.7);
+    opacity: 0.70;
+    filter: brightness(1);
   }
 
-  25% {
-    opacity: 0.35;
-    transform: scale(0.9);
-  }
-
+  /* Después de 2 segundos, baja su intensidad */
   50% {
-    opacity: 0.85;
-    transform: scale(1.25);
+    opacity: 0.35;
+    filter: brightness(0.75);
   }
 
-  75% {
-    opacity: 0.4;
-    transform: scale(0.95);
-  }
-
+  /* Después de otros 2 segundos, recupera su brillo */
   100% {
-    opacity: 0.12;
-    transform: scale(0.7);
+    opacity: 0.70;
+    filter: brightness(1);
   }
 }
 
-/* NOTAS CENTRADAS */
+/* NOTAS */
 
 .nota {
   position: absolute;
-  z-index: 4;
+
   width: min(90%, 700px);
+
   left: 50%;
   top: 50%;
 
@@ -127,9 +144,13 @@ body {
   justify-content: center;
 
   text-align: center;
+
   transform: translate(-50%, -45%);
+
   opacity: 0;
   visibility: hidden;
+
+  z-index: 4;
 
   transition:
     opacity 1.8s ease,
@@ -141,7 +162,9 @@ body {
   font-family: Arial, sans-serif;
   font-size: 11px;
   letter-spacing: 7px;
+
   color: #d9b979;
+
   margin-bottom: 28px;
 }
 
@@ -150,6 +173,7 @@ body {
   font-size: clamp(27px, 4vw, 43px);
   font-weight: normal;
   line-height: 1.3;
+
   margin-bottom: 20px;
 }
 
@@ -157,6 +181,7 @@ body {
   font-family: Georgia, serif;
   font-size: clamp(15px, 2vw, 19px);
   line-height: 1.8;
+
   color: rgba(245, 240, 233, 0.72);
 }
 
@@ -165,21 +190,24 @@ body {
 .mostrar-nota-uno .nota-uno {
   opacity: 1;
   visibility: visible;
+
   transform: translate(-50%, -50%);
 }
 
 .mostrar-nota-dos .nota-dos {
   opacity: 1;
   visibility: visible;
+
   transform: translate(-50%, -50%);
 }
 
-/* PORTADA FINAL */
+/* CONTENIDO FINAL */
 
 .contenido-final {
   position: absolute;
-  z-index: 5;
+
   width: min(90%, 720px);
+
   left: 50%;
   top: 50%;
 
@@ -189,15 +217,21 @@ body {
   justify-content: center;
 
   text-align: center;
+
   transform: translate(-50%, -44%);
+
   opacity: 0;
   visibility: hidden;
+
+  z-index: 5;
 
   transition:
     opacity 3s ease,
     transform 3s ease,
     visibility 3s ease;
 }
+
+/* REVELAR PORTADA */
 
 .revelar-portada .fondo-estrellado {
   opacity: 1;
@@ -215,27 +249,35 @@ body {
 .revelar-portada .contenido-final {
   opacity: 1;
   visibility: visible;
+
   transform: translate(-50%, -50%);
 }
 
-/* TEXTOS */
+/* SUBTÍTULO */
 
 .subtitulo {
   color: #e1c38b;
+
   font-family: Arial, sans-serif;
   font-size: 10px;
   letter-spacing: 5px;
   text-transform: uppercase;
+
   margin-bottom: 20px;
 }
+
+/* NOMBRE */
 
 .contenido-final h1 {
   font-family: Georgia, serif;
   font-size: clamp(75px, 13vw, 125px);
   font-weight: normal;
   line-height: 1;
+
   letter-spacing: -5px;
+
   color: #fffaf1;
+
   text-shadow: 0 0 30px rgba(255, 239, 210, 0.15);
 }
 
@@ -250,12 +292,14 @@ body {
   align-items: center;
   justify-content: center;
   gap: 18px;
+
   margin: 25px 0;
 }
 
 .adorno span {
   width: 75px;
   height: 1px;
+
   background: rgba(220, 190, 135, 0.65);
 }
 
@@ -271,15 +315,19 @@ body {
   font-family: Georgia, serif;
   font-size: clamp(17px, 2.5vw, 22px);
   line-height: 1.8;
+
   color: #f5eee4;
+
   max-width: 650px;
 }
 
 .frase-secundaria {
   margin-top: 17px;
+
   font-family: Georgia, serif;
   font-size: 15px;
   font-style: italic;
+
   color: #e2c58f;
 }
 
@@ -295,10 +343,12 @@ body {
   padding: 17px 25px;
 
   min-width: 190px;
+
   text-decoration: none;
   color: #fffaf1;
 
   border: 1px solid rgba(226, 197, 143, 0.75);
+
   background: rgba(8, 12, 25, 0.35);
 
   font-family: Arial, sans-serif;
@@ -316,7 +366,9 @@ body {
 .boton-seguir:hover {
   background: #d9b979;
   color: #10121a;
+
   box-shadow: 0 0 25px rgba(217, 185, 121, 0.25);
+
   transform: translateY(-3px);
 }
 
@@ -329,14 +381,16 @@ body {
   transform: translateX(5px);
 }
 
-/* TEXTO INFERIOR */
+/* DEDICATORIA */
 
 .dedicatoria-final {
   margin-top: 25px;
+
   font-family: Arial, sans-serif;
   font-size: 9px;
   letter-spacing: 3px;
   line-height: 1.8;
+
   color: rgba(255, 255, 255, 0.65);
 }
 
@@ -344,18 +398,24 @@ body {
 
 .pie {
   position: absolute;
+
   bottom: 25px;
   left: 0;
+
   width: 100%;
+
   z-index: 5;
 
   text-align: center;
+
   font-family: Arial, sans-serif;
   font-size: 9px;
   letter-spacing: 4px;
+
   color: rgba(255, 255, 255, 0.55);
 
   opacity: 0;
+
   transition: opacity 3s ease;
 }
 
@@ -371,6 +431,7 @@ body {
 /* CELULARES */
 
 @media (max-width: 600px) {
+
   .nota {
     width: 88%;
   }
@@ -417,17 +478,11 @@ body {
   }
 }
 
-/* RESPETAR PREFERENCIAS DE MOVIMIENTO */
+/* ACCESIBILIDAD */
 
 @media (prefers-reduced-motion: reduce) {
   .estrella {
     animation: none;
-    opacity: 0.45;
-  }
-
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
+    opacity: 0.55;
   }
 }

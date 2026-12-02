@@ -11,7 +11,79 @@
   <link rel="stylesheet" href="./styles-css/portada.css">
 
   <style>
-    /* CIELO DE ESTRELLAS */
+    /* =====================================
+       CENTRADO DE TODAS LAS ETAPAS
+    ===================================== */
+
+    .portada {
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+    }
+
+    .nota,
+    .contenido-final {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 100% !important;
+      box-sizing: border-box !important;
+      padding: 25px !important;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center !important;
+      align-items: center !important;
+      text-align: center !important;
+    }
+
+    .nota h2,
+    .contenido-final h1 {
+      width: 100%;
+      max-width: 850px;
+      text-align: center !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    .nota p,
+    .contenido-final p {
+      width: 100%;
+      max-width: 680px;
+      text-align: center !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    .numero-nota {
+      text-align: center !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    .contenido-final .adorno,
+    .contenido-final .boton-seguir,
+    .contenido-final .subtitulo,
+    .contenido-final .dedicatoria-final {
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    /* =====================================
+       FONDO DE LA NOCHE ESTRELLADA
+    ===================================== */
+
+    .fondo-estrellado {
+      background-position: center center !important;
+      background-size: cover !important;
+      background-repeat: no-repeat !important;
+    }
+
+    /* =====================================
+       CIELO DE ESTRELLAS
+    ===================================== */
+
     .campo-destellos {
       position: absolute;
       inset: 0;
@@ -20,6 +92,18 @@
       overflow: hidden;
       pointer-events: none;
       z-index: 2;
+
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 2.5s ease,
+        visibility 2.5s ease;
+    }
+
+    /* Las estrellas aparecen al revelar la portada */
+    .portada.revelar-portada .campo-destellos {
+      opacity: 1;
+      visibility: visible;
     }
 
     .destello {
@@ -29,11 +113,14 @@
       opacity: 0;
       line-height: 1;
       user-select: none;
+
       animation: titilar var(--duracion) ease-in-out infinite;
       animation-delay: var(--retraso);
+
       will-change: opacity, transform, filter;
     }
 
+    /* Estrellas en forma de cruz */
     .destello.cruz {
       text-shadow:
         0 0 5px #fff,
@@ -41,17 +128,20 @@
         0 0 22px rgba(255, 218, 135, 0.9);
     }
 
+    /* Estrellas pequeñas redondas */
     .destello.punto {
       width: var(--tamano);
       height: var(--tamano);
       border-radius: 50%;
       background: #fff7dc;
+
       box-shadow:
         0 0 5px #fff,
         0 0 12px rgba(255, 225, 155, 0.9),
         0 0 20px rgba(255, 220, 140, 0.5);
     }
 
+    /* Estrellas más grandes */
     .destello.grande {
       text-shadow:
         0 0 5px #fff,
@@ -60,77 +150,80 @@
         0 0 45px rgba(255, 210, 120, 0.8);
     }
 
+    /* Brillo lento y tranquilo */
     @keyframes titilar {
       0%, 100% {
-        opacity: 0;
-        transform: scale(0.35) rotate(0deg);
-        filter: brightness(0.7);
+        opacity: 0.08;
+        transform: scale(0.65);
+        filter: brightness(0.8);
       }
 
-      25% {
+      50% {
         opacity: var(--brillo);
-        transform: scale(1) rotate(35deg);
-        filter: brightness(1.2);
-      }
-
-      40% {
-        opacity: calc(var(--brillo) * 0.45);
-        transform: scale(0.75) rotate(60deg);
-      }
-
-      55% {
-        opacity: var(--brillo);
-        transform: scale(1.2) rotate(90deg);
-        filter: brightness(1.8);
-      }
-
-      75% {
-        opacity: calc(var(--brillo) * 0.25);
-        transform: scale(0.6) rotate(120deg);
+        transform: scale(1.15);
+        filter: brightness(1.5);
       }
     }
 
-    /* Destellos más intensos y ocasionales */
+    /* Destellos especiales */
     .destello-especial {
       animation-name: explosion-brillo;
     }
 
     @keyframes explosion-brillo {
       0%, 100% {
-        opacity: 0;
-        transform: scale(0.2) rotate(0deg);
-      }
-
-      35% {
-        opacity: 0.95;
-        transform: scale(1.4) rotate(45deg);
-        filter: brightness(2);
+        opacity: 0.05;
+        transform: scale(0.5) rotate(0deg);
       }
 
       50% {
-        opacity: 0.3;
-        transform: scale(0.8) rotate(90deg);
-      }
-
-      65% {
-        opacity: 0.85;
-        transform: scale(1.2) rotate(135deg);
+        opacity: 0.95;
+        transform: scale(1.35) rotate(45deg);
+        filter: brightness(1.8);
       }
     }
 
-    /* Mantener las notas y el contenido delante de las estrellas */
+    /* Elementos delante de las estrellas */
     .nota,
     .contenido-final,
     .encabezado,
     .pie,
     .indicador-scroll {
-      position: relative;
       z-index: 3;
     }
 
+    .capa-oscura {
+      z-index: 1;
+    }
+
+    .fondo-estrellado {
+      z-index: 0;
+    }
+
+    /* Ajustes para celulares */
+    @media (max-width: 600px) {
+      .nota,
+      .contenido-final {
+        padding: 20px !important;
+      }
+
+      .nota h2 {
+        max-width: 340px;
+      }
+
+      .nota p {
+        max-width: 320px;
+      }
+
+      .contenido-final h1 {
+        max-width: 100%;
+      }
+    }
+
+    /* Respeto a usuarios que reducen animaciones */
     @media (prefers-reduced-motion: reduce) {
       .destello {
-        animation-duration: 5s;
+        animation-duration: 12s;
       }
     }
   </style>
@@ -144,8 +237,12 @@
     <div class="fondo-estrellado"></div>
     <div class="capa-oscura"></div>
 
-    <!-- CIELO CON DESTELLOS ANIMADOS -->
-    <div class="campo-destellos" id="campoDestellos" aria-hidden="true"></div>
+    <!-- ESTRELLAS ANIMADAS -->
+    <div
+      class="campo-destellos"
+      id="campoDestellos"
+      aria-hidden="true"
+    ></div>
 
     <!-- NOTA UNO -->
     <section class="nota nota-uno" id="notaUno">
@@ -203,9 +300,11 @@
 
   <script>
     const portada = document.getElementById("portada");
-
-    // Crear estrellas distribuidas por toda la pantalla.
     const campoDestellos = document.getElementById("campoDestellos");
+
+    /* =====================================
+       CREACIÓN DE ESTRELLAS
+    ===================================== */
 
     const cantidadEstrellas = 95;
 
@@ -231,9 +330,10 @@
         ? Math.random() * 13 + 13
         : Math.random() * 9 + 5;
 
+      /* Velocidades tranquilas */
       const duracion = especial
-        ? Math.random() * 3 + 3
-        : Math.random() * 4 + 2;
+        ? Math.random() * 5 + 8
+        : Math.random() * 5 + 7;
 
       const brillo = Math.random() * 0.65 + 0.25;
       const retraso = Math.random() * -10;
@@ -248,6 +348,10 @@
 
       campoDestellos.appendChild(estrella);
     }
+
+    /* =====================================
+       SECUENCIA DE LAS NOTAS
+    ===================================== */
 
     // Primera nota: aparece al entrar.
     setTimeout(() => {

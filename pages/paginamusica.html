@@ -1,293 +1,197 @@
-﻿
-/* ===== DISEÑO GENERAL ===== */
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lu - Música</title>
+  <link rel="stylesheet" href="../styles-css/global.css" />
+  <link rel="stylesheet" href="../styles-css/musica.css" />
+  <style id="ajuste-movil-cuadros">
+    @media (max-width: 600px) {
+      .contenedor-musica {
+        padding-left: 12px;
+        padding-right: 12px;
+        box-sizing: border-box;
+      }
+      .grid-musica {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        width: 100%;
+      }
+      .grid-musica .cuadro-musica {
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        aspect-ratio: 1 / 1;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        text-align: center;
+        padding: 10px 8px;
+        border-radius: 14px;
+        box-sizing: border-box;
+        position: relative;
+        overflow: hidden;
+      }
+      .grid-musica .cuadro-musica::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(10, 12, 18, 0.85) 0%, rgba(10, 12, 18, 0.18) 55%, transparent 100%);
+        pointer-events: none;
+        z-index: 1;
+      }
+      .grid-musica .cuadro-musica .num,
+      .grid-musica .cuadro-musica .etiqueta {
+        position: relative;
+        z-index: 2;
+        max-width: 100%;
+        word-break: break-word;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92);
+      }
+      .grid-musica .cuadro-musica .num {
+        font-size: 1.05rem;
+        line-height: 1.15;
+      }
+      .grid-musica .cuadro-musica .etiqueta {
+        font-size: 0.85rem;
+        line-height: 1.2;
+      }
+    }
+  </style>
+</head>
+<body>
 
-* {
-  box-sizing: border-box;
-}
+  <main class="contenedor">
+    <section class="grid-musica">
+      <header class="cabecera-musica">
+        <h1>Lu · Música</h1>
+        <p class="subtitulo-musica">Pasa el cursor para escuchar · Haz clic para abrir</p>
+      </header>
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: #f5f2ff;
-  background:
-    radial-gradient(ellipse at 15% 10%, rgba(91, 65, 160, 0.22), transparent 40%),
-    radial-gradient(ellipse at 85% 75%, rgba(35, 91, 145, 0.18), transparent 42%),
-    linear-gradient(135deg, #080b18, #101326 55%, #090d1b);
-  font-family: "Segoe UI", Arial, sans-serif;
-}
+      <a href="pagina-1.html" class="cuadro-musica portada-medrano" data-src="../audio/Manuel Medrano - Afuera del Planeta (Vídeo Oficial).mp3">
+        <span class="num">1</span>
+        <span class="etiqueta">Afuera Del Planeta</span>
+      </a>
 
-/* ===== CONTENEDOR ===== */
+      <a href="pagina-2.html" class="cuadro-musica portada-medrano" data-src="../audio/Manuel Medrano - Bajo El Agua (Video Oficial).mp3">
+        <span class="num">2</span>
+        <span class="etiqueta">Bajo El Agua</span>
+      </a>
 
-.contenedor {
-  width: min(1150px, 94%);
-  margin: 0 auto;
-  padding: 45px 0 30px;
-}
+      <a href="pagina-3.html" class="cuadro-musica portada-medrano" data-src="../audio/Manuel Medrano - Cómo hacer para Olvidarte (Audio Oficial).mp3">
+        <span class="num">3</span>
+        <span class="etiqueta">¿Cómo Hacer Para Olvidarte?</span>
+      </a>
 
-/* ===== CUADRÍCULA ===== */
+      <a href="pagina-4.html" class="cuadro-musica portada-medrano" data-src="../audio/Manuel Medrano - Cuando Te Pensaba (Audio Oficial).mp3">
+        <span class="num">4</span>
+        <span class="etiqueta">Cuando Te Pensaba</span>
+      </a>
 
-.grid-musica {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  width: 100%;
-}
+      <a href="pagina-5.html" class="cuadro-musica portada-distancia" data-src="../audio/Manuel Medrano - Negra.mp3">
+        <span class="num">5</span>
+        <span class="etiqueta">Negra</span>
+      </a>
 
-/* ===== ENCABEZADO ===== */
+      <a href="pagina-6.html" class="cuadro-musica portada-medrano" data-src="../audio/Manuel Medrano - Swing de la propuesta.mp3">
+        <span class="num">6</span>
+        <span class="etiqueta">El Swing De La Propuesta</span>
+      </a>
 
-.cabecera-musica {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 28px 15px 35px;
-  margin-bottom: 8px;
-}
+      <a href="pagina-7.html" class="cuadro-musica portada-medrano" data-src="../audio/Manuel Medrano - La Mujer que Bota Fuego (Audio Oficial).mp3">
+        <span class="num">7</span>
+        <span class="etiqueta">La Mujer Que Bota Fuego</span>
+      </a>
 
-.cabecera-musica h1 {
-  margin: 0;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  font-weight: 800;
-  letter-spacing: 3px;
-  color: #fff;
-  text-shadow: 0 0 18px rgba(173, 139, 255, 0.55);
-}
+      <a href="pagina-8.html" class="cuadro-musica portada-blueandsoft" data-src="../audio/SpotiDownloader.com - Primavera - blueandsoft.mp3">
+      <span class="num">8</span>
+      <span class="etiqueta">Primavera</span>
+      </a>
 
-.subtitulo-musica {
-  margin-top: 13px;
-  color: #b9b5d4;
-  font-size: 0.98rem;
-  letter-spacing: 1px;
-}
+      <a href="pagina-9.html" class="cuadro-musica portada-medrano" data-src="../audio/Manuel Medrano - Si Pudiera (Vídeo Oficial).mp3">
+        <span class="num">9</span>
+        <span class="etiqueta">Si Pudiera</span>
+      </a>
 
-/* ===== TARJETAS DE CANCIONES ===== */
+      <a href="pagina-10.html" class="cuadro-musica portada-medrano" data-src="../audio/Manuel Medrano - Sin Saber Por Qué (Audio Oficial).mp3">
+        <span class="num">10</span>
+        <span class="etiqueta">Sin Saber Por Qué</span>
+      </a>
 
-.cuadro-musica {
-  min-height: 230px;
-  aspect-ratio: 1 / 1;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  padding: 20px;
-  border-radius: 20px;
-  border: 1px solid rgba(220, 207, 255, 0.16);
-  text-decoration: none;
-  color: white;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
-}
+      <a href="pagina-11.html" class="cuadro-musica portada-medrano" data-src="../audio/Manuel Medrano - Una Y Otra Vez (Video Oficial).mp3">
+        <span class="num">11</span>
+        <span class="etiqueta">Una y Otra Vez</span>
+      </a>
 
-/* Oscurece un poco la parte inferior para leer los títulos */
-.cuadro-musica::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    to top,
-    rgba(5, 8, 18, 0.92),
-    rgba(5, 8, 18, 0.25) 55%,
-    transparent
-  );
-  transition: background 0.35s ease;
-}
+      <a href="pagina-12.html" class="cuadro-musica portada-medrano" data-src="../audio/Manuel Medrano - Yo Solo Nado Contigo (Audio Oficial).mp3">
+        <span class="num">12</span>
+        <span class="etiqueta">Yo Sólo Nado Contigo</span>
+      </a>
 
-.cuadro-musica:hover {
-  transform: translateY(-8px) scale(1.025);
-  border-color: rgba(197, 168, 255, 0.7);
-  box-shadow:
-    0 18px 35px rgba(0, 0, 0, 0.45),
-    0 0 22px rgba(145, 111, 255, 0.22);
-}
+      <a href="pagina-13.html" class="cuadro-musica portada-distancia" data-src="../audio/Manuel Medrano - Hace Tiempo.mp3">
+        <span class="num">13</span>
+        <span class="etiqueta">Hace Tiempo</span>
+      </a>
 
-.cuadro-musica:hover::before {
-  background: linear-gradient(
-    to top,
-    rgba(5, 8, 18, 0.96),
-    rgba(5, 8, 18, 0.12) 70%,
-    transparent
-  );
-}
+      <a href="pagina-14.html" class="cuadro-musica portada-distancia" data-src="../audio/Manuel Medrano - Hay Una Luz Dentro De Ti (Video Oficial).mp3">
+        <span class="num">14</span>
+        <span class="etiqueta">Hay Una Luz Dentro De Ti</span>
+      </a>
 
-/* Número de canción */
+      <a href="pagina-15.html" class="cuadro-musica portada-distancia" data-src="../audio/Manuel Medrano - Más Allá (Video Oficial).mp3">
+        <span class="num">15</span>
+        <span class="etiqueta">Más Allá</span>
+      </a>
 
-.cuadro-musica .num {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 2;
-  width: 35px;
-  height: 35px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba(13, 15, 31, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  color: #fff;
-  font-size: 0.9rem;
-  font-weight: 700;
-  backdrop-filter: blur(8px);
-}
+      <a href="pagina-16.html" class="cuadro-musica portada-distancia" data-src="../audio/Manuel Medrano - Me Gustas (Video Oficial).mp3">
+        <span class="num">16</span>
+        <span class="etiqueta">Me Gustas</span>
+      </a>
 
-/* Nombre de canción */
+      <a href="pagina-17.html" class="cuadro-musica portada-perfecto" data-src="../audio/Manuel Medrano - Junto a Mi (Video Oficial).mp3">
+        <span class="num">17</span>
+        <span class="etiqueta">Junto a Mi</span>
+      </a>
 
-.cuadro-musica .etiqueta {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  font-size: 1.12rem;
-  line-height: 1.35;
-  font-weight: 700;
-  text-shadow: 0 2px 8px #000;
-}
+      <a href="pagina-18.html" class="cuadro-musica portada-superior" data-src="../audio/Manuel Medrano - Delincuentes (Lyric Video).mp3">
+        <span class="num">18</span>
+        <span class="etiqueta">Delincuentes</span>
+      </a>
 
-/* ===== MENSAJE ESPECIAL ===== */
+      <a href="pagina-19.html" class="cuadro-musica portada-superior" data-src="../audio/Manuel Medrano - Felicidad (Lyric Video).mp3">
+        <span class="num">19</span>
+        <span class="etiqueta">Felicidad</span>
+      </a>
 
-.recuadro-reto {
-  grid-column: 1 / -1;
-  margin-top: 12px;
-  padding: 25px 20px;
-  text-align: center;
-  border-radius: 18px;
-  border: 1px solid rgba(185, 158, 255, 0.3);
-  background: linear-gradient(
-    120deg,
-    rgba(91, 66, 145, 0.22),
-    rgba(35, 73, 116, 0.2)
-  );
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-}
+      <a href="pagina-20.html" class="cuadro-musica portada-superior" data-src="../audio/Manuel Medrano - Mariposas En El Pecho (Video Oficial).mp3">
+        <span class="num">20</span>
+        <span class="etiqueta">Mariposas En El Pecho</span>
+      </a>
 
-.texto-reto {
-  margin: 0;
-  color: #e5d9ff;
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-}
+      <a href="pagina-21.html" class="cuadro-musica portada-superior" data-src="../audio/Manuel Medrano - Mucho Más Que Ayer (Video Oficial).mp3">
+        <span class="num">21</span>
+        <span class="etiqueta">Mucho Más Que Ayer</span>
+      </a>
 
-/* ===== BOTÓN SIGUIENTE ===== */
+      <div class="recuadro-reto">
+        <p class="texto-reto">esta ves si te ganare en canciones</p>
+      </div>
+    </section>
 
-.zona-siguiente {
-  display: flex;
-  justify-content: center;
-  padding: 35px 0 15px;
-}
+    <audio id="reproductor" preload="none"></audio>
 
-.zona-siguiente .boton {
-  display: inline-block;
-  padding: 14px 28px;
-  border-radius: 30px;
-  color: white;
-  text-decoration: none;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  background: linear-gradient(110deg, #7654bd, #416da8);
-  box-shadow: 0 7px 22px rgba(87, 73, 169, 0.28);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
+    <footer class="zona-siguiente">
+      <a href="../pages-2/paginamusica-2.html" class="boton">Siguientes canciones (22 - 42)</a>
+    </footer>
+  </main>
 
-.zona-siguiente .boton:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 28px rgba(130, 105, 225, 0.4);
-}
-
-/* ===== TABLETS ===== */
-
-@media (max-width: 850px) {
-  .grid-musica {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 17px;
-  }
-
-  .cuadro-musica {
-    min-height: 190px;
-  }
-}
-
-/* ===== CELULARES ===== */
-
-@media (max-width: 600px) {
-  .contenedor {
-    width: 100%;
-    padding: 22px 12px;
-  }
-
-  .grid-musica {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .cabecera-musica {
-    padding: 20px 5px 22px;
-    margin-bottom: 0;
-  }
-
-  .cabecera-musica h1 {
-    font-size: 2rem;
-    letter-spacing: 2px;
-  }
-
-  .subtitulo-musica {
-    font-size: 0.8rem;
-    line-height: 1.5;
-  }
-
-  .cuadro-musica {
-    width: 100%;
-    min-height: 0;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    padding: 12px 9px;
-    border-radius: 15px;
-  }
-
-  .cuadro-musica .num {
-    top: 9px;
-    left: 9px;
-    width: 29px;
-    height: 29px;
-    font-size: 0.78rem;
-  }
-
-  .cuadro-musica .etiqueta {
-    font-size: 0.83rem;
-    line-height: 1.25;
-    text-align: center;
-  }
-
-  .recuadro-reto {
-    padding: 20px 12px;
-    margin-top: 7px;
-  }
-
-  .texto-reto {
-    font-size: 0.95rem;
-  }
-
-  .zona-siguiente {
-    padding-top: 25px;
-  }
-
-  .zona-siguiente .boton {
-    width: 100%;
-    text-align: center;
-    padding: 14px 12px;
-    font-size: 0.9rem;
-  }
-}
-
-/* Evita animaciones exageradas si el usuario las desactiva */
-@media (prefers-reduced-motion: reduce) {
-  .cuadro-musica,
-  .zona-siguiente .boton {
-    transition: none;
-  }
-}
+  <script src="../musica.js"></script>
+</body>
+</html>

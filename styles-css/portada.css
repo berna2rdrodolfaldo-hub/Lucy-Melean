@@ -11,6 +11,7 @@ html {
   min-height: 100%;
 }
 
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -18,10 +19,13 @@ body {
   overflow-x: hidden;
   position: relative;
   color: #fff;
-  background-position: center;
+
+  background-image: url("../fondo/noche estrellada lu.png");
+  background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
   background-attachment: fixed;
+
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
@@ -460,9 +464,10 @@ body::before {
 ===================================== */
 
 @media (max-width: 600px) {
-  body {
-    background-attachment: scroll;
-  }
+ body {
+  background-attachment: scroll;
+  background-position: 55% center;
+}
 
   .portada {
     padding: 22px 15px;
